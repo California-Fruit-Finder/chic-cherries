@@ -13,4 +13,4 @@ metadata:
 next:
   description: ''
 ---
-<span style="color: red;">**Please note that DriveWealth will replace this API with an improved solution in 2025.**
+<span style={{ color: "red" }}>**Please note that DriveWealth will replace this API with an improved solution in 2025.**</span>

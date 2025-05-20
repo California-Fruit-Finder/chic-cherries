@@ -10,14 +10,14 @@ metadata:
 next:
   description: ''
 ---
-> 📘 
-> 
+> 📘
+>
 > This page discusses features principally used when DriveWealth’s [Account Management product](doc:choosing-your-integration-model) is enabled. Partners managing customers on their own won’t have these workflows available.
 
 DriveWealth supports automated trading and robo-advisory experiences through a series of features called **AutoPilot**. AutoPilot handles all aspects of automated trading, from portfolio construction to automatically placing buy and sell orders for your customers account based on predefined market conditions.
 
-> 🚧 
-> 
+> 🚧
+>
 > AutoPilot is designed to trade automatically and in bulk across multiple customers. It’s important to consider if your regulatory licenses allow you to act in this manner.
 
 ## Portfolio composition
@@ -121,7 +121,7 @@ POST /back-office/managed/portfolios
 ```
 
 > 📘 Cash reserve
-> 
+>
 > Cash reserve is an available Fund at the Portfolio level, that allows you to keep a portion of the customers Portfolio in cash. The cash reserve Fund utilizes the same rebalance parameters that a normal Fund does, and will replenish when low. Cash reserves are commonly utilized to deduct AUM Fees without liquidating positions.
 
 ## Rebalance capabilities
@@ -131,7 +131,7 @@ Over time, as the market value of all securities are constantly changing, the ma
 Currently, there are two different Drift Parameters available to define:
 
 1. **Holding Drift**: refers to how far individual securities within a Fund, or Funds within a Portfolio, may drift from their target allocations.
-2. **Maximum Drift**: refers to the aggregate percentage of how far the entire Fund or Portfolio has drifted (calculated by summing each individual holding's percentage change). 	
+2. **Maximum Drift**: refers to the aggregate percentage of how far the entire Fund or Portfolio has drifted (calculated by summing each individual holding's percentage change). &#x9;
 
 AutoPilot evaluates your customers' eligibility for a rebalance based on the frequency defined by the partner in DriveHub. If any drift parameters are breached, across the entire Portfolio, the customer's account will be rebalanced. 
 
@@ -153,7 +153,7 @@ POST /back-office/managed/portfolios
 ```
 
 > 🚧 Extra fields required
-> 
+>
 > `riaUserID` and `riaProductID` are created and assigned during partner integration, by DriveWealths partner onboarding team. While DriveWealth can provision more than one `riaUserID` or `riaProductId`, the typical integration only utilizes one `riaUserId` and one `riaProductId`.
 
 Once a Portfolio has been linked to the customer account, the customer may begin investing in their Portfolio by simply triggering a deposit into their account. Because a deposit is required to trigger AutoPilot investments, [Cashless accounts](doc:cashless-accounts) are not supported. 

@@ -10,11 +10,11 @@ metadata:
 next:
   description: ''
 ---
-M&A corporate events consist of a bit more data because of updates that need to be made to cash and share positions. When an M&A event does occur there will be four (4) events created; Two `transaction.created` (changes in cash), and two `positions.updated` (removal of one symbol and addition of another). The sequence of events you would see are the following:
+M\&A corporate events consist of a bit more data because of updates that need to be made to cash and share positions. When an M\&A event does occur there will be four (4) events created; Two `transaction.created` (changes in cash), and two `positions.updated` (removal of one symbol and addition of another). The sequence of events you would see are the following:
 
 ## First Transaction Event\*\*
 
--   The first transaction event will be the addition of the acquirers shares as part of the merger or acquisition.
+* The first transaction event will be the addition of the acquirers shares as part of the merger or acquisition.
 
 ```json Created
 {
@@ -116,7 +116,7 @@ In this example we see that we removed the existing position of TWTR, and added 
 
 ## First Position Update Event
 
--   The first position update will be for the addition of the acquiring company's shares.
+* The first position update will be for the addition of the acquiring company's shares.
 
 ```json Updated
 {

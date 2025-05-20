@@ -23,7 +23,7 @@ Like with many other types of financial products, customers cannot engage in inv
 > For Partners required to upload documents for KYC verification, following are some guidelines:
 > 
 > - DriveWealth DOES NOT accept digital ID cards, the documents uploaded should be copies of the the Physical ID card themselves. Camera clicked pictures or scanned copies of the Physical ID cards are accepted.
-> - Names on the ID Document MUST match the name on the Brokerage account. For instance, if the ID document has the name "John Allen Smith", the brokerage account should be opened by inputting the`firstName` as "John" and `lastName` as "Allen Smith" while Creating the User.
+> - Names on the ID Document MUST match the name on the Brokerage account. For instance, if the ID document has the name "John Allen Smith", the brokerage account should be opened by inputting the `firstName` as "John" and `lastName` as "Allen Smith" while Creating the User.
 
 One of the three available verification methods will be selected based on the partners geographic location, licenses, and KYC/AML capabilities.
 
@@ -63,13 +63,13 @@ Verification of the customer is initiated automatically, and a determination is 
       "status": {
         "name": "PENDING",
         "description": "User is pending approval."
-      },
+      }
     },
     "current": {
       "status": {
         "name": "APPROVED",
         "description": "User is approved."
-      },
+      }
     },
     "userID": "cc07f91b-7ee1..."
   }
@@ -81,28 +81,28 @@ If not using the Events system, you can alternatively check the [Retrieve KYC st
 ```json
 GET /back-office/users/:userID/kyc-status
 {
-	...
+  ...
   "kyc": {
-		"status": {
-			"name": "KYC_INFO_REQUIRED",
-			"code": "KS102",
-			"description": "User's PII not matched. Please revisit your PII info."
-		}
-		"approved": null,
-		"accepted": null,
-		"errors": [{
-				"name": "USER_ID_ERROR",
-				"code": "K101",
-				"description": "SSN/ID number not matched. Please edit your PII info or submit the document for verification."
-			},
-			{
-				"name": "USER_DOB_ERROR",
-				"code ": "K102",
-				"description": "Date of birth not matched."
-			}
-		]
-	},
-	...
+    "status": {
+      "name": "KYC_INFO_REQUIRED",
+      "code": "KS102",
+      "description": "User's PII not matched. Please revisit your PII info."
+    },
+    "approved": null,
+    "accepted": null,
+    "errors": [{
+        "name": "USER_ID_ERROR",
+        "code": "K101",
+        "description": "SSN/ID number not matched. Please edit your PII info or submit the document for verification."
+      },
+      {
+        "name": "USER_DOB_ERROR",
+        "code": "K102",
+        "description": "Date of birth not matched."
+      }
+    ]
+  },
+  ...
 }
 ```
 
@@ -166,7 +166,7 @@ In all of these models, DriveWealth will perform some level of continuing checks
       "status": {
         "name": "CLOSED",
         "description": "Closed"
-      },
+      }
     },
     "accountID": "711c012d-7a3c...",
     "accountNo": "ABCD000001",
@@ -186,22 +186,22 @@ For example, you can create a User with this data:
 ```json
 POST /back-office/users
 {
-      "userType": "INDIVIDUAL_TRADER",
-     	"documents": [
-          	{
-            		"type": "BASIC_INFO",
-               	"data": {
-                    	"firstName": "Daryl",
-                    	"lastName": "DOB_NOT_MATCH",
-                    	"username": "DHall",
-                    	"country": "USA",
-                    	"phone": "2914443333",
-                    	"emailAddress": "b@b.com",
-                    	"language": "en_US"
-               	}
-		},
-		...
-    	]
+  "userType": "INDIVIDUAL_TRADER",
+  "documents": [
+    {
+      "type": "BASIC_INFO",
+      "data": {
+        "firstName": "Daryl",
+        "lastName": "DOB_NOT_MATCH",
+        "username": "DHall",
+        "country": "USA",
+        "phone": "2914443333",
+        "emailAddress": "b@b.com",
+        "language": "en_US"
+      }
+    },
+    ...
+  ]
 }
 ```
 

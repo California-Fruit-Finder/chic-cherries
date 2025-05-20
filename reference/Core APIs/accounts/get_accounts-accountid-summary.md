@@ -20,5 +20,5 @@ next:
   description: ''
 ---
 > ❗️ Account Summary
-> 
+>
 > The account summary endpoint returns the full data set of a particular account. Use other optimized account specific endpoints to fetch specific information about the account.

@@ -19,7 +19,7 @@ Investors holding [Equities](doc:equities) or [Mutual Funds](doc:mutual-funds) o
 Before enrolling customers in Dividend Reinvestment, partners must present the required disclosures and capture customer acknowledgment.
 
 > 📘 Using disclosures
-> 
+>
 > Refer to [Improving disclosures](doc:improving-disclosures) to read more about this general disclosure process.
 
 You'll need the ID of the Dividend Reinvestment disclosure first. This can be obtained by retrieving all Disclosures:
@@ -91,7 +91,7 @@ PATCH https://bo-api.drivewealth.io/accounts/{{accountID}}
 Note that Equities support two fields: `dividendReinvestment` and `capitalGainsReinvestment`. The latter refers to corporate actions where a held ETF issues a dividend that is characterized as capital gains. This usually happens when the fund sells underlying holdings, and such dividends generally have different tax treatment. Although these two settings can be individually enabled, it is uncommon to directly give the customer this choice.
 
 > 🚧 Cutoff time
-> 
+>
 > Accounts must be enrolled into Dividend Reinvestment by 4:15pm ET. Any accounts not enabled before this time will not have that night's dividends reinvested.
 
 ## Example events

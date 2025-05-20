@@ -10,8 +10,8 @@ metadata:
 next:
   description: ''
 ---
-> 📘 
-> 
+> 📘
+>
 > This section of documentation discusses features principally used when DriveWealth’s [Account Management product](doc:choosing-your-integration-model) is enabled. Partners managing customers on their own won’t have these workflows available.
 
 To open an investment account for your customer, it’s important to understand the utility of both the Users and the Accounts entities. At DriveWealth, customer verification and trading experience are split into two APIs:
@@ -74,7 +74,7 @@ DriveWealth sections a User's personal information into objects you’ll find in
 
 The digital documents you'll likely need can be found in this table:
 
-| `document` type         | INDIVIDUAL_TRADER user                                                                               | CUSTODIAL user |
+| `document` type         | INDIVIDUAL\_TRADER user                                                                              | CUSTODIAL user |
 | :---------------------- | :--------------------------------------------------------------------------------------------------- | :------------- |
 | `BASIC_INFO`            | ✅                                                                                                    | ✅              |
 | `ADDRESS_INFO`          | ✅                                                                                                    | ✅              |
@@ -98,9 +98,9 @@ Based on the customer’s country of residence, DriveWealth may require addition
 
 These countries do not require a physical document:
 
-- United States
-- United Kingdom
-- Australia
+* United States
+* United Kingdom
+* Australia
 
 For all other countries of residences, upload documents via the [Create Physical Document](ref:post_documents).
 
@@ -117,10 +117,10 @@ POST /back-office/documents
 ### Best practices
 
 1. Know what IDs in your country are supported by DriveWealth's KYC vendors.
-   - Note how many sides are required to be uploaded per ID
+   * Note how many sides are required to be uploaded per ID
 2. Ask the Integrations team which of the supported IDs result in the highest approval rate.
-   - For example, in India, the ID with the highest approval rate is the Tax ID (PAN Card). In Ireland, it’s the Irish Passport.
-   - International Driver Licenses have the lowest approval rate because our KYC vendor only accepts specific Driving Licenses in various countries. For example, in India, Onfido only supports three driving licenses: Delhi, Karnataka, and Maharashtra.
+   * For example, in India, the ID with the highest approval rate is the Tax ID (PAN Card). In Ireland, it’s the Irish Passport.
+   * International Driver Licenses have the lowest approval rate because our KYC vendor only accepts specific Driving Licenses in various countries. For example, in India, Onfido only supports three driving licenses: Delhi, Karnataka, and Maharashtra.
 3. Ensure the customer’s name on the ID matches exactly with the name on the account application.
 4. Ensure the customer is uploading a good quality image of the ID that takes up the entire frame for it to be clearly readable and identifiable. IDs uploaded that have poor photo quality (blurry or have a glare, a flash, or shade obscuring the image) and/or small photos of IDs are primary reasons why accounts are not approved.
 5. Make sure customers upload the correct side of the ID. If only the front side of the ID is required, and the customer uploads the back, the new account will not be approved.
@@ -129,7 +129,7 @@ POST /back-office/documents
 
 If your firm is registered as an Investment Advisor, the Advisor’s details must be connected to brokerage accounts opened for your customers. To do so, DriveWealth will issue you the following static details:
 
-- `riaUserID`: A unique ID representing a User entity on DriveWealth. This User is the advisor firm itself, not an end customer
+* `riaUserID`: A unique ID representing a User entity on DriveWealth. This User is the advisor firm itself, not an end customer
 
 These details must be supplied with every customer onboarded:
 

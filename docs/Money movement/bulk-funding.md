@@ -12,31 +12,17 @@ next:
 ---
 Bulk Funding is the process of consolidating multiple customer deposits and withdrawals into a single transfer to DriveWealth, which is then allocated to individual brokerage accounts. This method helps reduce transfer costs and lowers the risk of transaction failures.
 
-[block:image]
-{
-  "images": [
-    {
-      "image": [
-        "https://files.readme.io/b63c5cf-group-people.png",
-        "",
-        ""
-      ],
-      "align": "center"
-    }
-  ]
-}
-[/block]
-
+<Image align="center" src="https://files.readme.io/b63c5cf-group-people.png" />
 
 <br />
 
 > 📘 Is bulk right for your company?
-> 
+>
 > Bulk Funding is well-suited for companies or third-party providers (such as banking-as-a-service platforms) that can aggregate multiple customer deposits and withdrawals into a single transfer to or from DriveWealth. If you or your provider have the capability to custody and transfer customer funds, bulk funding is likely the ideal solution.
 
 > ❗️ Travel Rule Requirement
-> 
-> For accounts trading in a Bulk capacity, DriveWealth requires the Travel rule details sent for every deposit and withdrawal request made.  
+>
+> For accounts trading in a Bulk capacity, DriveWealth requires the Travel rule details sent for every deposit and withdrawal request made.\
 > To learn more about this see: [Travel Rule](https://developer.drivewealth.com/apis/docs/travel-rule)
 
 ## Depositing
@@ -61,10 +47,10 @@ This API can be utilized throughout the day to support additional customer depos
 Although customers may not have settled money in their brokerage Account, DriveWealth can still allow them to trade on funds in transit. This is often referred to as Instant Trading.
 
 > 🚧 Instant trading requires Margin Accounts with 1:1 leverage
-> 
+>
 > Instant Trading can only be used with Margin Accounts with 1:1 leverage (see [Enabling leverage](doc:enabling-leverage)). Why? Cash accounts are subject to [Good Faith Violations](doc:trading-violations). If a Cash account buys assets with funds that are in transit, then sells those assets before the funds arrive, they are subject to GFVs and can be subject to restriction or even closure.
 
-With Instant Trading, after using the Create Deposit API, certain cash values in the account will update while others remain unchanged. For instance, if an account starts with a $0 balance and you create a $200 BULK_FUNDING deposit, the [Retrieve Money Details by Account API](https://developer.drivewealth.com/apis/reference/get_accounts-accountid-summary-money) will reflect the following changes:
+With Instant Trading, after using the Create Deposit API, certain cash values in the account will update while others remain unchanged. For instance, if an account starts with a $0 balance and you create a $200 BULK\_FUNDING deposit, the [Retrieve Money Details by Account API](https://developer.drivewealth.com/apis/reference/get_accounts-accountid-summary-money) will reflect the following changes:
 
 ```json
 GET /back-office/accounts/{accountID}/summary/money
@@ -119,29 +105,15 @@ This API will continue to be used throughout the rest of the day for more custom
 
 Under this settlement method, deposits and withdrawals from multiple customer accounts are aggregated at the organization level. These transactions are then netted to calculate a single daily settlement amount.
 
-> 🚧 
-> 
-> **NOTE: **Your firm may be using only the bulk deposit or bulk withdrawal side of the settlement process; however, this settlement method applies in either case.
-> 
+> 🚧
+>
+> **NOTE:** Your firm may be using only the bulk deposit or bulk withdrawal side of the settlement process; however, this settlement method applies in either case.
+>
 > If only the deposit component is used, DriveWealth will aggregate all deposits and generate the settlement report. Your firm will be responsible for remitting the total settlement amount to DriveWealth on a T+1 basis.
-> 
+>
 > If only the withdrawal component is used, DriveWealth will aggregate all withdrawals and generate the report. DriveWealth will then remit the total settlement amount to your firm on a T+1 basis.
 
-[block:image]
-{
-  "images": [
-    {
-      "image": [
-        "https://files.readme.io/b63c5cf-group-people.png",
-        "",
-        ""
-      ],
-      "align": "center"
-    }
-  ]
-}
-[/block]
-
+<Image align="center" src="https://files.readme.io/b63c5cf-group-people.png" />
 
 ### Retrieving Settlement Reports
 
@@ -267,33 +239,33 @@ The `breakdownReport` will provide ALL the underlying deposits & withdrawals in 
 
 ### Settlement Statuses, Timelines & Events
 
-1. DriveWealth system starts aggregating deposits and withdrawals under a partner environment starting at 8PM ET. As soon as we start the computing process, a settlement object is created with the status `PENDING`.  
+1. DriveWealth system starts aggregating deposits and withdrawals under a partner environment starting at 8PM ET. As soon as we start the computing process, a settlement object is created with the status `PENDING`.\
    This generates a `settlements.created` event as documented here: [Settlements Created Event](https://developer.drivewealth.com/apis/reference/settlements-events#new-settlement-created) with status `PENDING`.
-2. All deposits and withdrawals are aggregated over a 24 hr period (from 8 PM ET to 8 PM ET), following which we compute and publish the `breakdownReport`which can retrieved from the settlement object. The status of the report moves to an `APPROVED`status, also generating a `settlements.updated`event with the `APPROVED`status as documented here: [Settlements Updated Event](https://developer.drivewealth.com/apis/reference/settlements-events#new-settlement-approved). The settlements amounts are finalized at this point and are due for settlement.  
-   **Settlement Direction:**  
-   If `credits` > `debits`, ie, `total`> 0, the organization owes DriveWealth the net amount.  
+2. All deposits and withdrawals are aggregated over a 24 hr period (from 8 PM ET to 8 PM ET), following which we compute and publish the `breakdownReport`which can retrieved from the settlement object. The status of the report moves to an `APPROVED`status, also generating a `settlements.updated`event with the `APPROVED`status as documented here: [Settlements Updated Event](https://developer.drivewealth.com/apis/reference/settlements-events#new-settlement-approved). The settlements amounts are finalized at this point and are due for settlement.\
+   **Settlement Direction:**\
+   If `credits` > `debits`, ie, `total`> 0, the organization owes DriveWealth the net amount.\
    If `credits` \< `debits`, ie, `total` \< 0 DriveWealth owes the organization the net amount.
 3. Once settlement wires are received(latest by 1:30 PM ET) or remitted by DriveWealth(latest by 12 noon ET) , the settlement is deemed completed and the status of the settlement object is moved to `SUCCESSFUL`, which also further generates a `settlements.completed` event with the `SUCCESSFUL`status as documented here: [Settlements Completed Event](https://developer.drivewealth.com/apis/reference/settlements-events#new-settlement-completed). This further creates terminal Deposit(`CSR`) and withdrawal(`CSD`) transactions on the customer accounts
 
 > 🇺🇸 Market/Bank holiday schedule
-> 
-> **Settlements are only processed when U.S. banks are open **
-> 
-> On market holidays and weekends, deposits and withdrawals made from 8 PM ET on the day before the holiday through the non-business days are aggregated and settled on the next business day.  
+>
+> **Settlements are only processed when U.S. banks are open**
+>
+> On market holidays and weekends, deposits and withdrawals made from 8 PM ET on the day before the holiday through the non-business days are aggregated and settled on the next business day.\
 > For example, if markets are closed for Memorial Day (the last Monday of May), all transactions from Thursday 8 PM ET through Monday 8 PM ET are combined. The settlement report is generated end-of-day Monday for settlement on Tuesday morning.
-> 
-> **Double settlement day** - When U.S. banks are closed but markets remain open, you'll receive daily settlement reports as usual, but the actual settlements are deferred.  
+>
+> **Double settlement day** - When U.S. banks are closed but markets remain open, you'll receive daily settlement reports as usual, but the actual settlements are deferred.\
 > For instance, if Veterans Day falls on a Tuesday, you'll get reports for both Monday and Tuesday. However, since Tuesday is a bank holiday, settlements for both days will occur on Wednesday.
 
 ### Settlement profiles
 
 Settlement profiles allow organizations to segment different lines of business (LOBs) into separate settlement groups.
 
-**Default Profile:** If only one settlement preference exists, the default profile is used automatically.  
+**Default Profile:** If only one settlement preference exists, the default profile is used automatically.\
 **Custom Profiles:** Organizations operating in multiple regions or business units can request custom `settlementProfileID`s to manage settlements separately. Contact DriveWealth Support to set up custom settlement profiles as needed.
 
 > 🤔 Lines of business (LOBs)
-> 
+>
 > Spendify is a wallet/banking institution who has customers in several countries; United States, Canada, India and Mexico. Although Spendify is a single company these LOBs move money differently and would like to settle these LOBs separately to reduce confusion among their operational teams.
 
 When making deposit requests, ensure you pass the associated `settlementProfileID` with the specific line of business.

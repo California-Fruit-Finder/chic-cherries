@@ -39,13 +39,13 @@ POST /back-office/bank-accounts
 
 ```
 
-The above will return a `bankAccountID` which will be a unique identifier for the above object.  
+The above will return a `bankAccountID` which will be a unique identifier for the above object.\
 Eg: `bank_a4656e60-321e-425b-aa0d-a2e75c38885f`
 
 **Note:** Every NEW external bank account the customer uses to create a deposit/withdrawal would need to have a corresponding bank account object established before creating the subsequent deposit/withdrawal requests. If using an existing bank account, Partners can reuse the existing`bankAccountID`created previously.
 
-> 🚧 
-> 
+> 🚧
+>
 > International Partners should include the bank SWIFT code as the value for`bankRoutingNumber`
 
 ## Creating a Deposit request with Travel Rule

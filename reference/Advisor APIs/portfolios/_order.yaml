@@ -1,2 +1,3 @@
 - post_managed-portfolios
 - get_managed-portfolios-portfolioid
+- patch_managed-portfolios-portfolioid

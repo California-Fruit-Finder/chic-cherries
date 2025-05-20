@@ -6,3 +6,4 @@
 - get_funding-recurring-deposits-recurringid
 - patch_funding-recurring-deposits-recurringid
 - delete_funding-recurring-deposits-recurringid
+- deposit-status

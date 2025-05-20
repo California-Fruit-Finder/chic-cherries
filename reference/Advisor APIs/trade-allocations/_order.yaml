@@ -1,2 +1,3 @@
 - post_managed-allocations
 - get_managed-allocations-allocationid
+- get_users-userid-managed-allocations

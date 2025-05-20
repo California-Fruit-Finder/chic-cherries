@@ -15,18 +15,10 @@ metadata:
 next:
   description: ''
 ---
-[block:callout]
-{
-  "type": "warning",
-  "title": "Limitations",
-  "body": "Please note this endpoint can only return data for the last 30 days."
-}
-[/block]
+> 🚧 Limitations
+>
+> Please note this endpoint can only return data for the last 30 days.
 
-[block:callout]
-{
-  "type": "info",
-  "title": "Order Status",
-  "body": "Click [here](https://developer.drivewealth.com/docs/creating-an-order#general-order-workflow) , to learn more about Order Status values and descriptions."
-}
-[/block]
+> 📘 Order Status
+>
+> Click [here](https://developer.drivewealth.com/docs/creating-an-order#general-order-workflow) , to learn more about Order Status values and descriptions.

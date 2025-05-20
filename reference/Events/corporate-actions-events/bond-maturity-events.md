@@ -16,9 +16,9 @@ When a customer holds a bond that reaches its maturity date, DriveWealth automat
 
 Upon maturity of a bond, DriveWealth executes the following actions:
 
-- Generates a transaction in the customer's account for the principal amount of the matured bond.
-- Updates the account balance to reflect the returned principal.
-- Closes out the bond position, reducing the holding quantity to zero.
+* Generates a transaction in the customer's account for the principal amount of the matured bond.
+* Updates the account balance to reflect the returned principal.
+* Closes out the bond position, reducing the holding quantity to zero.
 
 ```json Created
 {

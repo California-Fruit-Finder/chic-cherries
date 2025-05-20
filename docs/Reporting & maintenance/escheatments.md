@@ -11,17 +11,17 @@ next:
   description: ''
 ---
 > 📘 What is Escheatment?
-> 
-> Escheatment is the process by which unclaimed assets are turned over to a state.  When property reaches the end of a dormancy period (established by each state) with no owner contact, then—by law—the organization must identify and report the unclaimed property.  
-> Organizations must make a good-faith effort to reach the owner of the property before turning it over to the state for safekeeping. Attempts may be made by letter, phone call, electronic communication, or other methods.  
-> If no contact with the owner has been made, the organization must prepare and submit an unclaimed property report to the state. Most states require the reporter to follow the National Association of Unclaimed Property Administrators (NAUPA) standard format and specifications. NAUPA’s website is extensive and provides comprehensive assistance with the process:  <https://unclaimed.org/state-reporting/>  
-> The SEC recognizes the NAUPA and also provides guidance about escheatment for shareholders: <https://www.sec.gov/oiea/investor-alerts-and-bulletins/ib_escheatment>
+>
+> Escheatment is the process by which unclaimed assets are turned over to a state.  When property reaches the end of a dormancy period (established by each state) with no owner contact, then—by law—the organization must identify and report the unclaimed property.\
+> Organizations must make a good-faith effort to reach the owner of the property before turning it over to the state for safekeeping. Attempts may be made by letter, phone call, electronic communication, or other methods.\
+> If no contact with the owner has been made, the organization must prepare and submit an unclaimed property report to the state. Most states require the reporter to follow the National Association of Unclaimed Property Administrators (NAUPA) standard format and specifications. NAUPA’s website is extensive and provides comprehensive assistance with the process:  [https://unclaimed.org/state-reporting/](https://unclaimed.org/state-reporting/)\
+> The SEC recognizes the NAUPA and also provides guidance about escheatment for shareholders: [https://www.sec.gov/oiea/investor-alerts-and-bulletins/ib\_escheatment](https://www.sec.gov/oiea/investor-alerts-and-bulletins/ib_escheatment)
 
 As part of our Escheatment process, DriveWealth reviews all customer accounts to identify those eligible for escheatment, based on account activity and in compliance with the applicable state regulations governing each account.
 
 ## Updating Last Activity on Accounts
 
-To prevent accounts from being mistakenly flagged for Escheatment, we **strongly recommend** regularly updating DriveWealth with customer activity data. This ensures our records remain current.  
+To prevent accounts from being mistakenly flagged for Escheatment, we **strongly recommend** regularly updating DriveWealth with customer activity data. This ensures our records remain current.\
 For example, you may choose to send daily or weekly updates whenever a customer logs into your application by updating the `lastActivityDate`, provided this complies with our API rate limits.
 
 Alternatively, you can implement a one-off quarterly process in response to a list provided by the DriveWealth Escheatment team. When notified, you’ll be asked to submit the relevant `lastActivityDate` for each account in scope by a specified deadline.
@@ -40,14 +40,14 @@ PATCH /back-office/accounts/{accountID}
 <br />
 
 > 📘 FAQs
-> 
-> 1. **What counts as account activity?**  
+>
+> 1. **What counts as account activity?**\
 >    Account activity includes any user engagement, such as wallet transactions within your app, activity on linked bank accounts, or simply logging into the application.
-> 
-> 2. **Is there a rate limit for the Update Accounts API?**  
+>
+> 2. **Is there a rate limit for the Update Accounts API?**\
 >    Yes, the Update Accounts API is limited to 50 requests per second.
-> 
-> 3. **Are international customers subject to the Escheatment process?**  
+>
+> 3. **Are international customers subject to the Escheatment process?**\
 >    No, Escheatment applies only to U.S.-based customers. However, if an international partner serves U.S.-based clients, those specific accounts will be included in the Escheatment process.
 
 ## What happens to Escheated Accounts?
@@ -60,7 +60,7 @@ All fractional share positions held in the account are liquidated. This action t
 
 ### **Step 2:** Transfer Whole Shares and Cash to the Escheatment Account
 
-- **Cash Transfers**  
+* **Cash Transfers**\
   Cash in the account is withdrawn and moved to a DriveWealth Escheatment account. This generates a `CSD` transaction:
 
 ```json
@@ -90,7 +90,7 @@ All fractional share positions held in the account are liquidated. This action t
     },
 ```
 
-- **Whole Share Transfers**  
+* **Whole Share Transfers**\
   Whole shares are transferred out of the account, resulting in an `XTRF` (External Transfer) transaction:
 
 ```json
@@ -150,9 +150,9 @@ Eligible accounts are marked for exclusion from reconciliations. This triggers a
 <br />
 
 > 📘 Additional Resources
-> 
-> - NAUPA state-by-state at a glance: <https://unclaimed.org/state-reporting/>
-> - NAUPA webinar “Fundamentals of Unclaimed Property Reporting for Holders” costs $50. To register: <https://member.nast.org/store/ViewProduct.aspx?id=13539990>
-> - NAUPA-approved (free) reporting software can be obtained here:  <https://hrspro.unclaimedproperty.com/>
-> - Due dates by state at-a-glance: <https://sovos.com/blog/trr/unclaimed-property-due-dates-by-state/>
-> - Sample of Due Diligence Letter (Kentucky): <https://treasury.ky.gov/unclaimedproperty/Documents/Sample%20Due-Diligence%20Letter.pdf>
+>
+> * NAUPA state-by-state at a glance: [https://unclaimed.org/state-reporting/](https://unclaimed.org/state-reporting/)
+> * NAUPA webinar “Fundamentals of Unclaimed Property Reporting for Holders” costs $50. To register: [https://member.nast.org/store/ViewProduct.aspx?id=13539990](https://member.nast.org/store/ViewProduct.aspx?id=13539990)
+> * NAUPA-approved (free) reporting software can be obtained here:  [https://hrspro.unclaimedproperty.com/](https://hrspro.unclaimedproperty.com/)
+> * Due dates by state at-a-glance: [https://sovos.com/blog/trr/unclaimed-property-due-dates-by-state/](https://sovos.com/blog/trr/unclaimed-property-due-dates-by-state/)
+> * Sample of Due Diligence Letter (Kentucky): [https://treasury.ky.gov/unclaimedproperty/Documents/Sample%20Due-Diligence%20Letter.pdf](https://treasury.ky.gov/unclaimedproperty/Documents/Sample%20Due-Diligence%20Letter.pdf)

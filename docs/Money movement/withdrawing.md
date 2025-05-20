@@ -13,7 +13,7 @@ next:
 Withdrawing customer funds is the act of redeeming funds from a customer’s brokerage account to a directed bank account.
 
 > 📘 Redemptions vs Withdrawals?
-> 
+>
 > Redemptions and withdrawals mean the same thing and are used throughout the Guides and API Reference interchangeably.
 
 Accounts have a defined amount that can be removed from the DriveWealth platform at any given time, known as the **Cash Available for Withdrawal**. This can be viewed in the [Retrieve money details by Account](ref:get_accounts-accountid-summary-money) API:
@@ -60,8 +60,8 @@ Without AutoPilot, the advisor would have to sell securities in the individual c
 
 > Justin wants to make a withdrawal of $250.00 from his robo-advisory brokerage account. He put his withdrawal in on January 3, 2023 before 10:00 AM ET. AutoPilot recognizes his withdrawal request and creates sell orders that morning at 10:30 AM ET. AutoPilot successfully sells enough securities to raise the $250.00 for Justin’s withdrawal on January 3, 2023. The platform will automatically wait for settlement day which will make the cash available for withdrawal (Trade Day + 1, aka T+1) which is January 4, 2023. The system will see cash available and will fire off the withdrawal sequence.
 
-> 🚧 
-> 
+> 🚧
+>
 > There is lead time on any AutoPilot-enabled account withdrawal is at least 1 business days, as cash must be first sold, then settled, before it can be withdrawn.
 
 ![](https://files.readme.io/2d7228b-Withdrawal_AutoPilot_Flow.png "Withdrawal AutoPilot Flow.png")
@@ -70,27 +70,57 @@ Without AutoPilot, the advisor would have to sell securities in the individual c
 
 An individual Withdrawal is a single movement of funds from a customer’s brokerage account directly to the originating banking account or to a destination explicitly specified by the customer.
 
-[block:parameters]
-{
-  "data": {
-    "h-0": "Withdrawal Type",
-    "h-1": "Description",
-    "0-0": "ACH",
-    "0-1": "Automated Clearing House is an electronic funds transfer network that allows an integrator to facilitate the movement of funds.  \n  \nACH is only available in the United States.",
-    "1-0": "Wire",
-    "1-1": "Wire, also known as a Swift, is an international electronic funds transfer network; allowing the transfer of funds between international banks.  \n  \nSwift is available world wide.",
-    "2-0": "Paper check",
-    "2-1": "A check is a physical document (normally in paper form) that orders a bank to pay a specific amount of money from a person's account to the person in whose name the check has been issued.  \n  \nDriveWealth will only issue physical checks to U.S. customers and businesses."
-  },
-  "cols": 2,
-  "rows": 3,
-  "align": [
-    "left",
-    "left"
-  ]
-}
-[/block]
+<Table align={["left","left"]}>
+  <thead>
+    <tr>
+      <th>
+        Withdrawal Type
+      </th>
 
+      <th>
+        Description
+      </th>
+    </tr>
+  </thead>
+
+  <tbody>
+    <tr>
+      <td>
+        ACH
+      </td>
+
+      <td>
+        Automated Clearing House is an electronic funds transfer network that allows an integrator to facilitate the movement of funds.  
+
+        ACH is only available in the United States.
+      </td>
+    </tr>
+
+    <tr>
+      <td>
+        Wire
+      </td>
+
+      <td>
+        Wire, also known as a Swift, is an international electronic funds transfer network; allowing the transfer of funds between international banks.  
+
+        Swift is available world wide.
+      </td>
+    </tr>
+
+    <tr>
+      <td>
+        Paper check
+      </td>
+
+      <td>
+        A check is a physical document (normally in paper form) that orders a bank to pay a specific amount of money from a person's account to the person in whose name the check has been issued.  
+
+        DriveWealth will only issue physical checks to U.S. customers and businesses.
+      </td>
+    </tr>
+  </tbody>
+</Table>
 
 Here is an example of using ACH to deduct a specific amount to a customer's bank:
 
@@ -137,11 +167,11 @@ POST /back-office/funding/redemptions
 This API will continue to be used throughout the rest of the day for more customers who wish to withdraw funds.
 
 > ❗️ Travel Rule Requirement
-> 
-> For accounts trading in a Bulk capacity, DriveWealth requires the Travel rule details sent for every withdrawal request made.  
+>
+> For accounts trading in a Bulk capacity, DriveWealth requires the Travel rule details sent for every withdrawal request made.\
 > To learn more about this see: [Travel Rule](https://developer.drivewealth.com/apis/docs/travel-rule)
 
-The partner is responsible for settling the aggregated amounts with DriveWealth on a T+1 basis.  
+The partner is responsible for settling the aggregated amounts with DriveWealth on a T+1 basis.\
 To learn more about the settlement process, see: [One Settlement](https://developer.drivewealth.com/apis/docs/all-settlements#one-settlement).
 
 Managed accounts will follow a similar waiting period as described under [Advisor Withdrawal Flow Cycle](https://developer.drivewealth.com/apis/docs/withdrawing#advisory-flow-lifecycle)

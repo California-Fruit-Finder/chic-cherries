@@ -3,3 +3,4 @@
 - get_users-userid-recurring-deposits
 - post_funding-deposits
 - get_funding-deposits-depositid
+- get_funding-recurring-deposits-recurringid

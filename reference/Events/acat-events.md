@@ -108,6 +108,7 @@ An asset transfer was updated.
     }
 }
 ```
+
 2. Comment update event
 
 ```json Updated [ACATs]
@@ -128,6 +129,7 @@ An asset transfer was updated.
     }
 }
 ```
+
 3. Settlement status update event
 
 ```json Updated [ACAT]

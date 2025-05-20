@@ -14,31 +14,16 @@ An option is a derivative that allows the holder the right to purchase or sell s
 
 ## Types of options
 
-- **Call options** allow the holder to _purchase_ the underlying at the strike price, on or before the expiration date
-- **Put options** allow the holder to _sell_ the underlying at the strike price, on or before the expiration date
+* **Call options** allow the holder to *purchase* the underlying at the strike price, on or before the expiration date
+* **Put options** allow the holder to *sell* the underlying at the strike price, on or before the expiration date
 
 ## Buying an option contract
 
-> 🚧 
-> 
+> 🚧
+>
 > Not all investors are qualified to trade options, based on their prior experience with investing. Each Account must be individually enrolled before placing a trade. Learn more in [Enabling options access](doc:enabling-options-features).
 
-[block:image]
-{
-  "images": [
-    {
-      "image": [
-        "https://files.readme.io/65f8011-Discover-Bull2x.png",
-        null,
-        ""
-      ],
-      "align": "right",
-      "sizing": "300px"
-    }
-  ]
-}
-[/block]
-
+<Image align="right" width="300px" src="https://files.readme.io/65f8011-Discover-Bull2x.png" />
 
 Options trade on public exchanges on most business days from 9:30am to 4pm ET. During this time, orders are accepted to buy and sell at a price specified by the customer. The price of every contract updates every few milliseconds to represent the last trades that took place.
 

@@ -11,7 +11,7 @@ next:
   description: ''
 ---
 > 📘 Account management
-> 
+>
 > This page discusses features principally used when DriveWealth’s [Account Management product](doc:choosing-your-integration-model) is enabled. Partners managing customers on their own won’t have these workflows available.
 
 During the customer onboarding process, DriveWealth utilizes the information sent through the [create User](ref:post_users) request to generate either a W9 or W-8BEN tax form. This process happens automatically and requires no additional input or validations by you or the user. 
@@ -85,9 +85,9 @@ Generally before the end of February, all tax forms are submitted by DriveWealth
 
 **Not all customer accounts receive an end of year tax form**. To understand if a customer qualifies for a tax form generation they must meet the following thresholds: 
 
-- Interest and Dividends exceeds $10, or
-- There were sell side transactions throughout the year that exceeded $20, and
-- The account is not a tax-advantaged account (e.g. a retirement account)
+* Interest and Dividends exceeds $10, or
+* There were sell side transactions throughout the year that exceeded $20, and
+* The account is not a tax-advantaged account (e.g. a retirement account)
 
 Review the [Official documents](doc:official-documents) section to learn how to retrieve these files.
 
@@ -95,15 +95,15 @@ Review the [Official documents](doc:official-documents) section to learn how to 
 
 The IRS requires that a customer updates their W-8BEN every 3 years, after the date of account creation. To facilitate the change in information, DriveWealth makes available two methods: 
 
-- A hosted website: [DriveClient](https://client.drivewealth.com/login)
-- The [User](ref:patch_users-userid)  API
-- The[`user.inforequired.created`](user.inforequired.created) Event
+* A hosted website: [DriveClient](https://client.drivewealth.com/login)
+* The [User](ref:patch_users-userid)  API
+* The[`user.inforequired.created`](user.inforequired.created) Event
 
 The primary points of information that need to be either confirmed or changed include: 
 
-- Full Legal Name
-- Address
-- Tax Identification Number
+* Full Legal Name
+* Address
+* Tax Identification Number
 
 ### Events & DriveClient
 

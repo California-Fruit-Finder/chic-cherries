@@ -5,3 +5,4 @@
 - patch_funding-reconciliations-reconciliationid
 - post_accounts-accountid-reports-daily-trade-summary
 - get_accounts-accountid-reports-daily-trade-summary
+- get_accounts-accountid-reports-daily-trade-summary-reportid

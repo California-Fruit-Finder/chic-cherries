@@ -11,7 +11,7 @@ next:
   description: ''
 ---
 > 👍 Beta functionality
-> 
+>
 > Features described on this page are currently in limited beta, and may not yet be available to all implementers. Contact DriveWealth to learn more about enabling these services.
 
 ## Transferring to DriveWealth
@@ -38,7 +38,7 @@ In this example, a customer is moving 1 share of ABCD from an account numbered �
 
 Upon receipt, DriveWealth communicates with the other brokerage firm to handle the transfer of securities. This can take up to 5 business days to process. Once shares are received, the Account will have its Positions updated, which can be listened for via an Event:
 
-```json positions.updated \[event]
+```json positions.updated [event]
 {
   "id": "event_faecc66d...",
   "type": "positions.updated",
@@ -66,23 +66,23 @@ Upon receipt, DriveWealth communicates with the other brokerage firm to handle t
 }
 ```
 
-# 
+#
 
 > 🤔 **ACATs requests**
-> 
+>
 > All ACAT requests must be submitted no later than **3:00 PM** ET. Requests that are received after this time should be submitted the next trading day.
 
 ## Transferring away from DriveWealth
 
 If an Account owner wishes to move their assets from DriveWealth to a different firm, they start by informing the new firm of their intent. This firm will have their own procedures for the customer to follow, and once their steps are completed, DriveWealth will be informed by the new firm of the outgoing transfer request.
 
-> 🚧 
-> 
+> 🚧
+>
 > Under U.S. regulations, all Account owners are permitted to transfer their assets away. You may not prevent or prohibit this functionality.
 
 Once DriveWealth receives a request from the incoming firm, the account will be temporarily marked as closed to prevent more Orders from being accepted:
 
-```json accounts.updated \[event]
+```json accounts.updated [event]
 {
   "id": "event_773a8a45-75fc...",
   "type": "accounts.updated",

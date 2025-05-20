@@ -10,14 +10,14 @@ metadata:
 next:
   description: ''
 ---
-> 📘 
-> 
+> 📘
+>
 > This section of documentation discusses features principally used when DriveWealth’s [Account Management product](doc:choosing-your-integration-model) is enabled. Partners managing customers on their own(under an Omnibus or DVP/RVP setting) won’t have these workflows available.
 
 Depositing customer funds is the act of moving customer funds from its originating source into a DriveWealth brokerage account.
 
 > 🚧 💵 Accepted Currencies
-> 
+>
 > DriveWealth only accepts United States Dollars (USD) for deposits and withdrawals.
 
 ## Deposit flow lifecycle
@@ -30,35 +30,87 @@ Deposits have a lifecycle in which they can inform a partner about the status of
 
 Individual deposits refer to funds that will be transferred to DriveWealth for a single customer’s brokerage account. DriveWealth can accept many forms of funds:
 
-[block:parameters]
-{
-  "data": {
-    "h-0": "Deposit type",
-    "h-1": "API method type",
-    "h-2": "Description",
-    "0-0": "ACH (pull)",
-    "0-1": "ACH",
-    "0-2": "Automated Clearing House is an electronic funds transfer network that allows an integrator to facilitate the movement of funds.  \n  \nACH is only available in the United States.",
-    "1-0": "ACH (push)",
-    "1-1": "None",
-    "1-2": "_See above_",
-    "2-0": "Wire (push)",
-    "2-1": "None",
-    "2-2": "Wire, also known internationally as a SWIFT transfer, is an international electronic funds transfer network; allowing the transfer of funds between international banks.  \n  \nSWIFT is available world wide.",
-    "3-0": "Paper check (push)",
-    "3-1": "None",
-    "3-2": "A check is a physical document (normally in paper form) that orders a bank to pay a specific amount of money from a person's account to the person in whose name the check has been issued.  \n  \nInternational personal checks are not accepted. International draft checks are accepted."
-  },
-  "cols": 3,
-  "rows": 4,
-  "align": [
-    "left",
-    "left",
-    "left"
-  ]
-}
-[/block]
+<Table align={["left","left","left"]}>
+  <thead>
+    <tr>
+      <th>
+        Deposit type
+      </th>
 
+      <th>
+        API method type
+      </th>
+
+      <th>
+        Description
+      </th>
+    </tr>
+  </thead>
+
+  <tbody>
+    <tr>
+      <td>
+        ACH (pull)
+      </td>
+
+      <td>
+        ACH
+      </td>
+
+      <td>
+        Automated Clearing House is an electronic funds transfer network that allows an integrator to facilitate the movement of funds.  
+
+        ACH is only available in the United States.
+      </td>
+    </tr>
+
+    <tr>
+      <td>
+        ACH (push)
+      </td>
+
+      <td>
+        None
+      </td>
+
+      <td>
+        *See above*
+      </td>
+    </tr>
+
+    <tr>
+      <td>
+        Wire (push)
+      </td>
+
+      <td>
+        None
+      </td>
+
+      <td>
+        Wire, also known internationally as a SWIFT transfer, is an international electronic funds transfer network; allowing the transfer of funds between international banks.  
+
+        SWIFT is available world wide.
+      </td>
+    </tr>
+
+    <tr>
+      <td>
+        Paper check (push)
+      </td>
+
+      <td>
+        None
+      </td>
+
+      <td>
+        A check is a physical document (normally in paper form) that orders a bank to pay a specific amount of money from a person's account to the person in whose name the check has been issued.  
+
+        International personal checks are not accepted. International draft checks are accepted.
+      </td>
+    </tr>
+  </tbody>
+</Table>
 
 ### ACH Deposits
 
@@ -106,7 +158,7 @@ POST /back-office/funding/deposits
 Bulk deposit refers to the process of combining multiple customer deposits into a single transfer to DriveWealth for funding individual brokerage accounts. This approach reduces transfer costs and minimizes the risk of transaction failures.
 
 > 📘 Is bulk right for your company?
-> 
+>
 > Bulk deposits are a good fit if your company or a third-party provider (e.g., a banking-as-a-service platform) can aggregate multiple customer deposits into a single account for transfer to DriveWealth. If you or your provider can custody and transfer customer funds, bulk funding is likely the right solution.
 
 The bulk deposit flow starts by indicating how much money will be transferred for each individual customer account
@@ -127,17 +179,17 @@ POST /back-office/funding/deposits
 This API can be utilized throughout the day to support additional customer deposit requests.
 
 > ❗️ Travel Rule Requirement
-> 
-> For accounts trading in a Bulk capacity, DriveWealth requires the Travel rule details sent for every deposit request made.  
+>
+> For accounts trading in a Bulk capacity, DriveWealth requires the Travel rule details sent for every deposit request made.\
 > To learn more about this see: [Travel Rule](https://developer.drivewealth.com/apis/docs/travel-rule)
 
 Although customers may not have settled money in their brokerage Account, DriveWealth can still allow them to trade on funds in transit. This is often referred to as Instant Trading.
 
 > 🚧 Instant trading requires Margin Accounts with 1:1 leverage
-> 
+>
 > Instant Trading can only be used with Margin Accounts with 1:1 leverage (see [Enabling leverage](doc:enabling-leverage)). Why? Cash accounts are subject to [Good Faith Violations](doc:trading-violations). If a Cash account buys assets with funds that are in transit, then sells those assets before the funds arrive, they are subject to GFVs and can be subject to restriction or even closure.
 
-With Instant Trading, after using the Create Deposit API, certain cash values in the account will update while others remain unchanged. For instance, if an account starts with a $0 balance and you create a $200 BULK_FUNDING deposit, the [Retrieve Money Details by Account API](https://developer.drivewealth.com/apis/reference/get_accounts-accountid-summary-money) will reflect the following changes:
+With Instant Trading, after using the Create Deposit API, certain cash values in the account will update while others remain unchanged. For instance, if an account starts with a $0 balance and you create a $200 BULK\_FUNDING deposit, the [Retrieve Money Details by Account API](https://developer.drivewealth.com/apis/reference/get_accounts-accountid-summary-money) will reflect the following changes:
 
 ```json
 GET /back-office/accounts/{accountID}/summary/money
@@ -168,7 +220,7 @@ GET /back-office/accounts/{accountID}/summary/money
 
 As shown, the funds are immediately available for trading but not yet available for withdrawal. The withdrawable balance will increase once the funds are physically received by DriveWealth. 
 
-The partner is responsible for settling the aggregated amounts with DriveWealth on a T+1 basis.  
+The partner is responsible for settling the aggregated amounts with DriveWealth on a T+1 basis.\
 To learn more about the settlement process, see: [One Settlement](https://developer.drivewealth.com/apis/docs/all-settlements#one-settlement).
 
 ## Pushing funds to Virtual Accounts

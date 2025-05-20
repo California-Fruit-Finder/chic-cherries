@@ -13,10 +13,6 @@ metadata:
 next:
   description: ''
 ---
-[block:callout]
-{
-  "type": "info",
-  "title": "Query Params",
-  "body": "When passing in query parameters, use **period** or **to/from**. This endpoint will not accept both at the same time."
-}
-[/block]
+> 📘 Query Params
+>
+> When passing in query parameters, use **period** or **to/from**. This endpoint will not accept both at the same time.

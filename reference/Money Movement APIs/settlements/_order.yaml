@@ -1,3 +1,4 @@
 - get_settlements
 - get_settlements-settlementid
 - get_funding-reconciliations
+- get_funding-reconciliations-reconciliationid

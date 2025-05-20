@@ -14,7 +14,7 @@ next:
 
 All requests that mutate or create data on the DriveWealth platform support an additional `Idempotency-Key` header to help in preventing duplicate submissions of requests. Should a network interruption occur, or you otherwise lost a response from a DriveWealth API, you can safely perform the request provided that you send the same value as the `Idempotency-Key`.
 
-To perform an idempotent request, provide an additional **Idempotency-Key: ** header to the request. All `POST` requests accept Idempotency keys. Using Idempotency keys in `GET` or `DELETE` requests should be avoided. 
+To perform an idempotent request, provide an additional **Idempotency-Key:** header to the request. All `POST` requests accept Idempotency keys. Using Idempotency keys in `GET` or `DELETE` requests should be avoided. 
 
 ```curl
 POST /back-office/orders HTTP/1.1
@@ -36,16 +36,16 @@ POST /back-office/orders HTTP/1.1
 
 DriveWealth Idempotency Keys are saved for 4 days. Within this time period, sending any request with a duplicate key will return the exact same response as the original request, including the same status code and payload. 
 
-### **Best practices **
+### **Best practices**
 
-- Use randomly-generated **UUIDs** to prevent collisions. 
-- Keys must be at least **16 characters** in length.
-- Use exponential backoff or a similar pattern of requests for retries.
-- Use **dw-request-timestamp** as additional protection against technical failures.
+* Use randomly-generated **UUIDs** to prevent collisions. 
+* Keys must be at least **16 characters** in length.
+* Use exponential backoff or a similar pattern of requests for retries.
+* Use **dw-request-timestamp** as additional protection against technical failures.
 
 ### **dw-request-timestamp**
 
-While idempotency keys will only be stored for 4 days, you may avail yourself of the **dw-request-timestamp **header to help avoid other technical failures that would resubmit old requests. For example, if you have a message-queue-based system for issuing requests to DriveWealth and are concerned about the possibility of repeating old requests, store the original timestamp in each message as this header. When DriveWealth sees this timestamp, it will reject the request if it is older than the 4-day idempotency limit.
+While idempotency keys will only be stored for 4 days, you may avail yourself of the **dw-request-timestamp** header to help avoid other technical failures that would resubmit old requests. For example, if you have a message-queue-based system for issuing requests to DriveWealth and are concerned about the possibility of repeating old requests, store the original timestamp in each message as this header. When DriveWealth sees this timestamp, it will reject the request if it is older than the 4-day idempotency limit.
 
 Note that when requests are rejected for this reason, the original response contents will no longer have been preserved, and will not be sent back to you.
 
@@ -55,11 +55,11 @@ Idempotency allows you to create a network layer that automatically retries all 
 
 Your network layer should have a maximum number of retries before it gives up and follows other failover procedures. More importantly, retrying multiple times immediately may be futile—if there is a network issue or connectivity issue, it may not be resolved within the maximum number of retries if these requests are issued in quick succession. We recommend an exponential backoff or similar pattern of requests, such as:
 
-- (T) : Issue 1st request
-- (T+1s): Retry 1
-- (T+3s): Retry 2
-- (T+10s): Retry 3
-- (T+30s): Retry 4
+* (T) : Issue 1st request
+* (T+1s): Retry 1
+* (T+3s): Retry 2
+* (T+10s): Retry 3
+* (T+30s): Retry 4
 
 ### **dw-request-id**
 

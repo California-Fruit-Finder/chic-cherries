@@ -1,3 +1,4 @@
 - get_accounts-accountid-funding-deposits
 - get_users-userid-funding-deposits
 - get_users-userid-recurring-deposits
+- post_funding-deposits

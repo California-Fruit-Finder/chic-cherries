@@ -13,7 +13,7 @@ next:
 Withdrawing customer funds is the process of transferring money from a customer’s brokerage account to their designated bank account.
 
 > 📘 Redemptions vs Withdrawals?
-> 
+>
 > Redemptions and withdrawals mean the same thing and are used throughout the Guides and API Reference interchangeably.
 
 Each account has a specified balance available for withdrawal, referred to as the Cash Available for Withdrawal. This information can be accessed via the [Retrieve Money Details by Account API](https://developer.drivewealth.com/apis/reference/get_accounts-accountid-summary-money):
@@ -60,8 +60,8 @@ Without AutoPilot, advisors must manually sell securities within the individual 
 
 > Justin requests a $250 withdrawal from his robo-advisory brokerage account on January 3, 2023, before 10:00 AM ET. AutoPilot detects the request and places sell orders at 10:30 AM ET the same day. The securities are successfully sold, raising the required $250. The platform then waits for settlement (Trade Day + 1, or T+1), making the cash available on January 4, 2023. Once settled, the system automatically initiates the withdrawal process.
 
-> 🚧 
-> 
+> 🚧
+>
 > Withdrawals from AutoPilot-enabled accounts require a minimum lead time of one business day. This is because securities must first be sold to generate the necessary funds, and the resulting proceeds must fully settle before the cash becomes available for withdrawal. This settlement process ensures compliance with regulatory requirements and maintains the integrity of the withdrawal process.
 
 ![](https://files.readme.io/2d7228b-Withdrawal_AutoPilot_Flow.png "Withdrawal AutoPilot Flow.png")

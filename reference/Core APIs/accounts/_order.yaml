@@ -4,3 +4,4 @@
 - get_users-userid-accounts
 - get_accounts-accountid-summary-money
 - get_accounts-accountid-summary
+- get_accounts-accountid-performance

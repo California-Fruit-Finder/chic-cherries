@@ -12,35 +12,36 @@ next:
 ---
 All asset types on DriveWealth’s platform can support fractional purchases, sales, and holdings.
 
-[block:api-header]
-{
-  "title": "Determining fractional support"
-}
-[/block]
+## Determining fractional support
+
 To verify that an asset is supported fractionally, refer to its Instrument details:
 
-[block:code]
+```javascript
+GET /back-office/instruments/AAPL
 {
-  "codes": [
-    {
-      "code": "GET /back-office/instruments/AAPL\n{\n  \"symbol\": \"AAPL\",\n  \"name\": \"Apple, Inc.\",\n  \"sector\": \"Technology\",\n  \"longOnly\": true,\n  \"orderSizeMax\": 10000,\n  \"orderSizeMin\": 0.00000001,\n  \"orderSizeStep\": 0.00000001,\n  \"id\": \"a67422af-8504-43df-9e63-7361eb0bd99e\",\n  \"type\": \"EQUITY\",\n  ...\n}",
-      "language": "javascript"
-    }
-  ]
+  "symbol": "AAPL",
+  "name": "Apple, Inc.",
+  "sector": "Technology",
+  "longOnly": true,
+  "orderSizeMax": 10000,
+  "orderSizeMin": 0.00000001,
+  "orderSizeStep": 0.00000001,
+  "id": "a67422af-8504-43df-9e63-7361eb0bd99e",
+  "type": "EQUITY",
+  ...
 }
-[/block]
+```
+
 This equity asset can be traded in increments of 0.00000001 share. This is common across nearly all equities on the platform, though in very rare circumstances, an equity asset may need to be disabled for fractional trading by updating these values.
 
 Note that some assets, like mutual funds, have a minimum purchase amount. These can still be traded fractionally, but the Order will need to meet the minimum requirement.
 
-[block:api-header]
-{
-  "title": "Trading fractionally"
-}
-[/block]
+## Trading fractionally
+
 Order creation allows for two fields to specify an amount:
-  * **quantity** — An exact number of units to buy or sell
-  * **amountCash** — An exact amount of USD to buy or sell 
+
+* **quantity** — An exact number of units to buy or sell
+* **amountCash** — An exact amount of USD to buy or sell 
 
 Choose one based on the intended experience. For example:
 

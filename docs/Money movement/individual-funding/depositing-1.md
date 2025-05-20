@@ -18,22 +18,9 @@ Deposits follow a defined lifecycle that allows partners to track and receive up
 
 <br />
 
-[block:image]
-{
-  "images": [
-    {
-      "image": [
-        "https://files.readme.io/1867047-Screen_Shot_2023-01-27_at_3.58.53_PM.png",
-        "Screen Shot 2023-01-27 at 3.58.53 PM.png",
-        "Deposit Lifecycle"
-      ],
-      "align": "center",
-      "caption": "Deposit Lifecycle"
-    }
-  ]
-}
-[/block]
-
+<Image title="Screen Shot 2023-01-27 at 3.58.53 PM.png" alt="Deposit Lifecycle" align="center" src="https://files.readme.io/1867047-Screen_Shot_2023-01-27_at_3.58.53_PM.png">
+  Deposit Lifecycle
+</Image>
 
 ## ACH Deposits
 
@@ -75,11 +62,11 @@ POST /back-office/funding/deposits
 ```
 
 > ❗️ When is Buying Power Available?
-> 
+>
 > Buying power from an ACH deposit is granted only after the funds have been received and settled at DriveWealth, which typically occurs 4–5 business days after the deposit is initiated.
 
 > 📘 Plaid Integration
-> 
+>
 > DriveWealth has integrated with Plaid to enable a seamless ACH money movement experience. For more information, please refer : [Using Plaid](https://developer.drivewealth.com/apis/docs/using-plaid)
 
 ## Pushing funds to Virtual Accounts
@@ -108,11 +95,11 @@ GET /back-office/accounts/{accountID}/funding/deposit-instructions
 ```
 
 > ❗️ Seasoning Periods
-> 
+>
 > The seasoning period is the required number of days that must elapse before deposited funds can be withdrawn. This applies to both uninvested cash and proceeds from the sale of settled securities.
-> 
-> **By default:**  
-> ACH deposits are subject to a 30-day seasoning period.  
+>
+> **By default:**\
+> ACH deposits are subject to a 30-day seasoning period.\
 > Wire deposits are not subject to any seasoning period.
-> 
+>
 > These default settings can be customized as part of your integration with DriveWealth.

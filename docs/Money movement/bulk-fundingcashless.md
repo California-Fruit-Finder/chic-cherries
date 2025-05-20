@@ -12,27 +12,12 @@ next:
 ---
 Cashless brokerage Accounts are a way for partners to seamlessly move cash between customer brokerage Accounts and their originating banking sources without requiring customers the step of depositing and withdrawing money.
 
-[block:image]
-{
-  "images": [
-    {
-      "image": [
-        "https://files.readme.io/db405e4-swap.png",
-        "",
-        ""
-      ],
-      "align": "center",
-      "sizing": "100px"
-    }
-  ]
-}
-[/block]
-
+<Image align="center" width="100px" src="https://files.readme.io/db405e4-swap.png" />
 
 Partners are eligible to use this functionality if they or their third party provider (e.g. banking-as-a-service platform) have the ability to custody and control customer cash. Partners should also be able to put temporary holds and apply journals to such cash.
 
-> 🚧 
-> 
+> 🚧
+>
 > The cashless Account functionality must be enabled by DriveWealth for your partner environment, which will allow for the workflows seen on this page.
 
 ## Cashless workflow
@@ -44,29 +29,29 @@ Instead, a customer can place any size Order, regardless of their Account having
 This also means the customer never sees a "brokerage balance" or "investing balance"—hence the label of Cashless. Purchase orders use funds directly from a customer's linked banking system, and sale orders (or other cash events like dividends) return funds directly to that same banking balance.
 
 > 🚧 Order validation
-> 
+>
 > It is **extremely important** to create additional validation on all sized orders. Partners who utilize Cashless Accounts understand that all orders—no matter the size—will be executed without buying power checks on the individual customer’s brokerage Account. 
-> 
+>
 > If DriveWealth receives an Order for a buy a million dollars worth of stock, that Order will be accepted, because it is assumed that the partner validated the customer had the funds to pay for the securities first.
 
 As purchase orders are placed, partners should be able to move funds into an omnibus settlement account on their banking system to settle with DriveWealth on settlement day T+1. It's common for this account to be titled "For Benefit Of" your customers or "Exclusive Benefit Of" your customers.
 
 > 📘 About temporary holds
-> 
+>
 > **Holds are critical** to prevent customers from double-spending funds earmarked for security purchases.
-> 
+>
 > While not required, it's **strongly recommended** to verify that a customer has slightly more than the intended purchase amount—especially for market orders—when assessing available cash.
-> 
-> Example:  
+>
+> Example:\
 > Marcus has $100.00 in his Acme Bank account and places a market order to buy 1 share of ABCD, currently trading at $100.00. Since market prices can fluctuate, the actual purchase price could exceed $100.00. Therefore, this order should be denied before submission to DriveWealth, as Marcus may not have sufficient funds to cover the difference.
-> 
+>
 > Instead, Marcus resubmits the order as a cash amount order for $95.00. This guarantees he will not spend more than $95.00.
-> 
+>
 > Before submitting the order to DriveWealth, Acme Bank places a hold on Marcus’s account for $95.00. Once the order executes and is confirmed at $95.00, Acme Bank moves those funds from Marcus’s account to an omnibus settlement account to settle with DriveWealth on T+1 (Trade Date + 1).
 
 Partners—and by extension, customers—will automatically receive funds from the sale of securities on the respective settlement date.
 
-Each day, DriveWealth and its partners reconcile settlements, and corresponding deposit or withdrawal journal entries are automatically posted to accounts.  
+Each day, DriveWealth and its partners reconcile settlements, and corresponding deposit or withdrawal journal entries are automatically posted to accounts.\
 For example, if a customer purchases an equity on Wednesday, a purchase transaction will be journaled immediately. Then, on Thursday (the settlement date), a deposit journal will appear once the funds are received from the partner.
 
 ## Reconciliation Report Analysis
@@ -236,25 +221,25 @@ The `reconciliationBreakdown` will provide ALL the underlying transactions(credi
 
 ### Reconciliation Statuses, Timelines & Events
 
-1. DriveWealth system starts aggregating all credits and debit transactions under a partner environment starting at 8PM ET. As soon as we start the computing process, a reconciliation object is created with the status `PENDING`.  
+1. DriveWealth system starts aggregating all credits and debit transactions under a partner environment starting at 8PM ET. As soon as we start the computing process, a reconciliation object is created with the status `PENDING`.\
    This generates a `reconciliations.created` event as documented here: [Reconciliations Created Event](https://developer.drivewealth.com/apis/reference/settlements-events#reconciliation-created) with status `PENDING`.
-2. All transactions are aggregated over a 24 hr period (from 8 PM ET to 8 PM ET), following which we compute and publish the `reconciliationBreakdown`which can retrieved from the reconciliation object. The status of the report moves to an `APPROVED`status, also generating a `reconciliations.updated`event with an `APPROVED`status as documented here: [Reconciliations Updated Event](https://developer.drivewealth.com/apis/reference/settlements-events#reconciliation-updated). The settlement amounts are finalized at this point and are due for settlement.  
-   **Account-Level Netting:** Each customer's transactions are netted individually, and then aggregated, resulting in `payablesToDW` and `receivablesFromDW` amounts.  
-   **Settlement Direction:**  
-   If `payablesToDW` > `receivablesFromDW`, the organization owes DriveWealth the net amount.  
+2. All transactions are aggregated over a 24 hr period (from 8 PM ET to 8 PM ET), following which we compute and publish the `reconciliationBreakdown`which can retrieved from the reconciliation object. The status of the report moves to an `APPROVED`status, also generating a `reconciliations.updated`event with an `APPROVED`status as documented here: [Reconciliations Updated Event](https://developer.drivewealth.com/apis/reference/settlements-events#reconciliation-updated). The settlement amounts are finalized at this point and are due for settlement.\
+   **Account-Level Netting:** Each customer's transactions are netted individually, and then aggregated, resulting in `payablesToDW` and `receivablesFromDW` amounts.\
+   **Settlement Direction:**\
+   If `payablesToDW` > `receivablesFromDW`, the organization owes DriveWealth the net amount.\
    If `payablesToDW` \< `receivablesFromDW`, DriveWealth owes the organization the net amount.
 3. Once settlement wires are received(latest by 1:30 PM ET) or remitted by DriveWealth(latest by 12 noon ET) , the settlement is deemed completed and the status of the reconciliation object is moved to `SUCCESSFUL`, which also further generates a `reconcilations.completed` event with the `SUCCESSFUL`status as documented here: [Reconciliations Completed Event](https://developer.drivewealth.com/apis/reference/settlements-events#reconciliation-completed).
 
 > 📘 Deposit/Redemptions Transaction Handling
-> 
+>
 > Under the Cashless Reconciliations model, post the settlement, DriveWealth creates Deposit(`CSR`) and Redemption(`CSD`) transactions for accounting reasons in order to flatten the account balances of any credits or debits, these transactions should be ignored while computing reconciliation numbers on the partner's end.
 
 > 🇺🇸 Market/Bank holiday schedule
-> 
-> **Settlements are only processed when U.S. banks are open **
-> 
-> On market holidays and weekends, settlements are deferred to the next business day.  
+>
+> **Settlements are only processed when U.S. banks are open**
+>
+> On market holidays and weekends, settlements are deferred to the next business day.\
 > For example, if markets are closed for Memorial Day (the last Monday of May), all transactions from Thursday 8 PM ET through Monday 8 PM ET are combined. The reconciliation report is generated end-of-day Monday for settlement on Tuesday morning.
-> 
-> **Double settlement day** - When U.S. banks are closed but markets remain open, you'll receive daily reconciliation reports as usual, but the actual settlements are deferred.  
+>
+> **Double settlement day** - When U.S. banks are closed but markets remain open, you'll receive daily reconciliation reports as usual, but the actual settlements are deferred.\
 > For instance, if Veterans Day falls on a Tuesday, you'll get reports for both Monday and Tuesday. However, since Tuesday is a bank holiday, settlements for both days will occur on Wednesday.

@@ -1,2 +1,3 @@
 - post_managed-funds
 - get_managed-funds-fundid
+- get_users-userid-managed-funds

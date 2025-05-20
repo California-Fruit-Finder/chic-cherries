@@ -1,3 +1,4 @@
 - post_managed-autopilot-partnerid
 - get_managed-autopilot-rebalancerunid
 - get_accounts-accountid-portfolio
+- get_users-userid-managed-autopilot

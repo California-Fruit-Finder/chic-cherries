@@ -17,11 +17,11 @@ Teen accounts are owned by an adult (someone at, or above, the age of majority i
 The account owner grants trade authorization to the minor, giving them the ability to place trades in the account.  The account owner’s Social Security Number (SSN) is primary and is used for tax reporting purposes. The account owner can remove all assets from the account and funds are not the property of the minor.
 
 > 📘 Restrictions
-> 
+>
 > Parental controls are typically built into the accounts in order to limit misuse by the minor, some example include:
-> 
-> - All trades above $25.00 must be reviewed and approved by the parent/guardian (trades below that amount are auto-approved).
-> - All withdrawals must be reviewed and approved by the parent/guardian.
+>
+> * All trades above $25.00 must be reviewed and approved by the parent/guardian (trades below that amount are auto-approved).
+> * All withdrawals must be reviewed and approved by the parent/guardian.
 
 # Custodial accounts
 

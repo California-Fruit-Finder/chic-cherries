@@ -336,7 +336,7 @@ A user's account positions have been updated due to a stock split, transfer, sym
   }
 }
 ```
-```json Updated \[option ca]
+```json Updated [option ca]
 {
   "id": "event_37dd24e5-06b5-4258-9845-48747a3ca431",
   "type": "positions.updated",
@@ -375,7 +375,7 @@ A user's account positions have been updated due to a stock split, transfer, sym
   }
 }
 ```
-```json Updated \[options exercise]
+```json Updated [options exercise]
 {
   "id": "event_b6635686-b4b1-4ba9-a028-b1c074e8a25b",
   "type": "positions.updated",
@@ -399,7 +399,7 @@ A user's account positions have been updated due to a stock split, transfer, sym
   }
 }
 ```
-```json Updated \[options expiration]
+```json Updated [options expiration]
 {
   "id": "event_b6635686-b4b1-4ba9-a028-b1c074e8a25b",
   "type": "positions.updated",
@@ -423,7 +423,7 @@ A user's account positions have been updated due to a stock split, transfer, sym
   }
 }
 ```
-```json Updated \[options assignment]
+```json Updated [options assignment]
 {
   "id": "event_b6635686-b4b1-4ba9-a028-b1c074e8a25b",
   "type": "positions.updated",

@@ -1,2 +1,3 @@
 - post_users
 - get_users-userid
+- patch_users-userid

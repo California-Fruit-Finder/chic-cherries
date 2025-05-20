@@ -14,10 +14,10 @@ next:
 
 Many types of assets are available to trade on DriveWealth. Each has unique attributes of marketability and safety, and each typically has its own requirements to offer in your local region.
 
-- [Equities](doc:equities) — stock in companies or other assets
-- [Mutual Funds](doc:mutual-funds) — pooled investments into many types of assets
-- [Options](doc:options)  — is a derivative that allows the holder the right to purchase or sell securities at a predefined price.
-- [Fixed Income](doc:fixed-income) — often referred to as a fixed-income security or bond, is a financial instrument that represents a loan made by an investor to a borrower, typically a corporation or government entity.
+* [Equities](doc:equities) — stock in companies or other assets
+* [Mutual Funds](doc:mutual-funds) — pooled investments into many types of assets
+* [Options](doc:options)  — is a derivative that allows the holder the right to purchase or sell securities at a predefined price.
+* [Fixed Income](doc:fixed-income) — often referred to as a fixed-income security or bond, is a financial instrument that represents a loan made by an investor to a borrower, typically a corporation or government entity.
 
 ## Part 2: Deciding how to manage customers
 
@@ -39,6 +39,6 @@ The DriveWealth platform supports many different types of experiences, some desi
 
 Consider for your customers:
 
-- **Self-directed vs. advised** — should customers decide what to trade? Or will you manage their money for them?
-- **Automated investing** — should customers be able to invest automatically? Check out [specific solutions](doc:automated-trading) DriveWealth provides for this use case.
-- **Rewards** — should customers be awarded stock for certain activities, like opening an account or using other features in your ecosystem?
+* **Self-directed vs. advised** — should customers decide what to trade? Or will you manage their money for them?
+* **Automated investing** — should customers be able to invest automatically? Check out [specific solutions](doc:automated-trading) DriveWealth provides for this use case.
+* **Rewards** — should customers be awarded stock for certain activities, like opening an account or using other features in your ecosystem?

@@ -21,12 +21,9 @@ Prior to receiving production credentials a partner must ensure they have comple
 ## Compliance due diligence
 
 Prior to executing a clearing agreement for a new firm, DriveWealth conducts a review of each prospective partner. This includes financial, operational, credit, and reputational aspects of your business.
-[block:callout]
-{
-  "type": "warning",
-  "body": "In many cases, DriveWealth can only sign a clearing agreement with a partner once they have been approved by a financial regulator to offer securities products in your region. Contact DriveWealth to learn more about this requirement specific to your use case."
-}
-[/block]
+
+> 🚧 In many cases, DriveWealth can only sign a clearing agreement with a partner once they have been approved by a financial regulator to offer securities products in your region. Contact DriveWealth to learn more about this requirement specific to your use case.
+
 ## Integration and application review
 
 DriveWealth will conduct a review of your integration and application, typically at least 2 weeks before an anticipated soft launch date. If you have wireframes or user stories ready before that point, feel free to communicate these with the Integrations team to help gather feedback sooner!

@@ -36,29 +36,35 @@ Create the parent using the standard [Create User](ref:post_users) API. The pare
 When onboarding the child user, the userType must be set to `CUSTODIAL`. Note that failure to make this change will cause a failure when attempting to create the custodial Account under the parent.
 
 The child user also requires use of the `CUSTODIAN_INFO` digital document. Set the `userID` field of the `CUSTODIAN_INFO` document to the `userID` of the parents User received in step 1.
-[block:code]
+
+```json
 {
-  "codes": [
-    {
-      "code": "{\n      \"type\": \"CUSTODIAN_INFO\",\n      \"data\": {\n        \"userID\": \"fa1336af-02a3-2a82-d1a8-ccf11ecea398\"\n      }\n}\n",
-      "language": "json"
-    }
-  ]
+      "type": "CUSTODIAN_INFO",
+      "data": {
+        "userID": "fa1336af-02a3-2a82-d1a8-ccf11ecea398"
+      }
 }
-[/block]
+```
+
 ### Step 3: Open the Account
 
 Using the parents `userID`, open the Account utilizing the Accounts API. By adding the child's User ID to the `authorizedUsers` object, the child User now has defined permission to receive read only information on the Account—such as the holdings of the Account.
-[block:code]
+
+```json
+POST /back-office/accounts
+
 {
-  "codes": [
-    {
-      "code": "POST /back-office/accounts\n\n{\n    \"userID\": \"fa1336af-02a3-2a82-d1a8-ccf11ecea398\",\n    \"accountType\": \"LIVE\",\n    \"accountManagementType\": \"CUSTODIAL\",\n    \"tradingType\": \"CASH\",\n    \"authorizedUsers\": [{\n        \"userID\": \"628e8583-6853-88ea-5443-e7b2224ac9ce\",\n        \"permissions\": [\"ACCOUNTS_GET\",\"REPORTS_GET\"]\n    }]\n}\n",
-      "language": "json"
-    }
-  ]
+    "userID": "fa1336af-02a3-2a82-d1a8-ccf11ecea398",
+    "accountType": "LIVE",
+    "accountManagementType": "CUSTODIAL",
+    "tradingType": "CASH",
+    "authorizedUsers": [{
+        "userID": "628e8583-6853-88ea-5443-e7b2224ac9ce",
+        "permissions": ["ACCOUNTS_GET","REPORTS_GET"]
+    }]
 }
-[/block]
+```
+
 Note that there are two available `accountManagementType` options available for custodial accounts: 
 
 1. `CUSTODIAL`: Used for self-directed trading—the parent will choose their own investments without discretionary advice.

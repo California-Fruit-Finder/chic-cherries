@@ -14,7 +14,7 @@ In the event that a company goes private, there will be one `transactions.create
 
 ## Transaction Created
 
--   The transaction created event is going to be the exchange of cash for shares held in the company going private
+* The transaction created event is going to be the exchange of cash for shares held in the company going private
 
 ```json Created
 {
@@ -63,7 +63,7 @@ In the event that a company goes private, there will be one `transactions.create
 
 ## Position Updated
 
--   The position update event will be made for the removal of shares that were previously held in the security
+* The position update event will be made for the removal of shares that were previously held in the security
 
 ```json Updated
 {

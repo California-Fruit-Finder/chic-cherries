@@ -13,8 +13,8 @@ next:
 DriveWealth provides two primary bulk settlement methods to streamline the reconciliation of deposits, withdrawals, and trading activities across multiple customer accounts.
 
 > 🚧 Settlement Timings
-> 
-> For all settlement days where the Partner would be due to send the money for settlement, DriveWealth **MUST** receive the funds no later than 1:30 PM EST on T+1 for timely settlement.  
+>
+> For all settlement days where the Partner would be due to send the money for settlement, DriveWealth **MUST** receive the funds no later than 1:30 PM EST on T+1 for timely settlement.\
 > If DriveWealth owes money for settlement, we will release the funds no later than 12 Noon ET on T+1.
 
 ***
@@ -23,29 +23,15 @@ DriveWealth provides two primary bulk settlement methods to streamline the recon
 
 Under One Settlement, deposits and withdrawals from multiple customer accounts are aggregated at the organization level. These transactions are then netted to calculate a single daily settlement amount.
 
-> 🚧 
-> 
-> **NOTE: **Your firm may be using only the bulk deposit or bulk withdrawal side of the settlement process; however, this settlement method applies in either case.
-> 
+> 🚧
+>
+> **NOTE:** Your firm may be using only the bulk deposit or bulk withdrawal side of the settlement process; however, this settlement method applies in either case.
+>
 > If only the deposit component is used, DriveWealth will aggregate all deposits and generate the settlement report. Your firm will be responsible for remitting the total settlement amount to DriveWealth on a T+1 basis.
-> 
+>
 > If only the withdrawal component is used, DriveWealth will aggregate all withdrawals and generate the report. DriveWealth will then remit the total settlement amount to your firm on a T+1 basis.
 
-[block:image]
-{
-  "images": [
-    {
-      "image": [
-        "https://files.readme.io/b63c5cf-group-people.png",
-        "",
-        ""
-      ],
-      "align": "center"
-    }
-  ]
-}
-[/block]
-
+<Image align="center" src="https://files.readme.io/b63c5cf-group-people.png" />
 
 To get started with utilizing this Bulking model, refer [Bulk Deposits](https://developer.drivewealth.com/apis/docs/depositing#bulk-deposits) and [Bulk Withdrawals](https://developer.drivewealth.com/apis/docs/withdrawing#bulk-withdrawals) sections.
 
@@ -173,22 +159,22 @@ The `breakdownReport` will provide ALL the underlying deposits & withdrawals in 
 
 ### Settlement Statuses, Timelines & Events
 
-1. DriveWealth system starts aggregating deposits and withdrawals under a partner environment starting at 8PM ET. As soon as we start the computing process, a settlement object is created with the status `PENDING`.  
+1. DriveWealth system starts aggregating deposits and withdrawals under a partner environment starting at 8PM ET. As soon as we start the computing process, a settlement object is created with the status `PENDING`.\
    This generates a `settlements.created` event as documented here: [Settlements Created Event](https://developer.drivewealth.com/apis/reference/settlements-events#new-settlement-created) with status `PENDING`.
-2. All deposits and withdrawals are aggregated over a 24 hr period (from 8 PM ET to 8 PM ET), following which we compute and publish the `breakdownReport`which can retrieved from the settlement object. The status of the report moves to an `APPROVED`status, also generating a `settlements.updated`event with the `APPROVED`status as documented here: [Settlements Updated Event](https://developer.drivewealth.com/apis/reference/settlements-events#new-settlement-approved). The settlements amounts are finalized at this point and are due for settlement.  
-   **Settlement Direction:**  
-   If `credits` > `debits`, ie, `total`> 0, the organization owes DriveWealth the net amount.  
+2. All deposits and withdrawals are aggregated over a 24 hr period (from 8 PM ET to 8 PM ET), following which we compute and publish the `breakdownReport`which can retrieved from the settlement object. The status of the report moves to an `APPROVED`status, also generating a `settlements.updated`event with the `APPROVED`status as documented here: [Settlements Updated Event](https://developer.drivewealth.com/apis/reference/settlements-events#new-settlement-approved). The settlements amounts are finalized at this point and are due for settlement.\
+   **Settlement Direction:**\
+   If `credits` > `debits`, ie, `total`> 0, the organization owes DriveWealth the net amount.\
    If `credits` \< `debits`, ie, `total` \< 0 DriveWealth owes the organization the net amount.
 3. Once settlement wires are received(latest by 1:30 PM ET) or remitted by DriveWealth(latest by 12 noon ET) , the settlement is deemed completed and the status of the settlement object is moved to `SUCCESSFUL`, which also further generates a `settlements.completed` event with the `SUCCESSFUL`status as documented here: [Settlements Completed Event](https://developer.drivewealth.com/apis/reference/settlements-events#new-settlement-completed). This further creates terminal Deposit(`CSR`) and withdrawal(`CSD`) transactions on the customer accounts
 
 > 🇺🇸 Market/Bank holiday schedule
-> 
-> **Settlements are only processed when U.S. banks are open **
-> 
-> On market holidays and weekends, deposits and withdrawals made from 8 PM ET on the day before the holiday through the non-business days are aggregated and settled on the next business day.  
+>
+> **Settlements are only processed when U.S. banks are open**
+>
+> On market holidays and weekends, deposits and withdrawals made from 8 PM ET on the day before the holiday through the non-business days are aggregated and settled on the next business day.\
 > For example, if markets are closed for Memorial Day (the last Monday of May), all transactions from Thursday 8 PM ET through Monday 8 PM ET are combined. The settlement report is generated end-of-day Monday for settlement on Tuesday morning.
-> 
-> **Double settlement day** - When U.S. banks are closed but markets remain open, you'll receive daily settlement reports as usual, but the actual settlements are deferred.  
+>
+> **Double settlement day** - When U.S. banks are closed but markets remain open, you'll receive daily settlement reports as usual, but the actual settlements are deferred.\
 > For instance, if Veterans Day falls on a Tuesday, you'll get reports for both Monday and Tuesday. However, since Tuesday is a bank holiday, settlements for both days will occur on Wednesday.
 
 ***
@@ -197,22 +183,7 @@ The `breakdownReport` will provide ALL the underlying deposits & withdrawals in 
 
 Under the cashless brokerage model, DriveWealth aggregates various transactions—such as asset purchases/sales, corporate actions, fees, and commissions—on a per-customer basis.
 
-[block:image]
-{
-  "images": [
-    {
-      "image": [
-        "https://files.readme.io/db405e4-swap.png",
-        "",
-        ""
-      ],
-      "align": "center",
-      "sizing": "100px"
-    }
-  ]
-}
-[/block]
-
+<Image align="center" width="100px" src="https://files.readme.io/db405e4-swap.png" />
 
 To get started with this Bulking model, refer [Cashless Accounts](https://developer.drivewealth.com/apis/docs/cashless-accounts) section.
 
@@ -334,29 +305,29 @@ The `reconciliationBreakdown` will provide ALL the underlying transactions(credi
 
 ### Reconciliation Statuses, Timelines & Events
 
-1. DriveWealth system starts aggregating all credits and debit transactions under a partner environment starting at 8PM ET. As soon as we start the computing process, a reconciliation object is created with the status `PENDING`.  
+1. DriveWealth system starts aggregating all credits and debit transactions under a partner environment starting at 8PM ET. As soon as we start the computing process, a reconciliation object is created with the status `PENDING`.\
    This generates a `reconciliations.created` event as documented here: [Reconciliations Created Event](https://developer.drivewealth.com/apis/reference/settlements-events#reconciliation-created) with status `PENDING`.
-2. All transactions are aggregated over a 24 hr period (from 8 PM ET to 8 PM ET), following which we compute and publish the `reconciliationBreakdown`which can retrieved from the reconciliation object. The status of the report moves to an `APPROVED`status, also generating a `reconciliations.updated`event with an `APPROVED`status as documented here: [Reconciliations Updated Event](https://developer.drivewealth.com/apis/reference/settlements-events#reconciliation-updated). The settlement amounts are finalized at this point and are due for settlement.  
-   **Account-Level Netting:** Each customer's transactions are netted individually, and then aggregated, resulting in `payablesToDW` and `receivablesFromDW` amounts.  
-   **Settlement Direction:**  
-   If `payablesToDW` > `receivablesFromDW`, the organization owes DriveWealth the net amount.  
+2. All transactions are aggregated over a 24 hr period (from 8 PM ET to 8 PM ET), following which we compute and publish the `reconciliationBreakdown`which can retrieved from the reconciliation object. The status of the report moves to an `APPROVED`status, also generating a `reconciliations.updated`event with an `APPROVED`status as documented here: [Reconciliations Updated Event](https://developer.drivewealth.com/apis/reference/settlements-events#reconciliation-updated). The settlement amounts are finalized at this point and are due for settlement.\
+   **Account-Level Netting:** Each customer's transactions are netted individually, and then aggregated, resulting in `payablesToDW` and `receivablesFromDW` amounts.\
+   **Settlement Direction:**\
+   If `payablesToDW` > `receivablesFromDW`, the organization owes DriveWealth the net amount.\
    If `payablesToDW` \< `receivablesFromDW`, DriveWealth owes the organization the net amount.
 3. Once settlement wires are received(latest by 1:30 PM ET) or remitted by DriveWealth(latest by 12 noon ET) , the settlement is deemed completed and the status of the reconciliation object is moved to `SUCCESSFUL`, which also further generates a `reconcilations.completed` event with the `SUCCESSFUL`status as documented here: [Reconciliations Completed Event](https://developer.drivewealth.com/apis/reference/settlements-events#reconciliation-completed).
 
 <br />
 
 > 📘 Deposit/Redemptions Transaction Handling
-> 
+>
 > Under the Cashless Reconciliations model, post the settlement, DriveWealth creates Deposit(`CSR`) and Redemption(`CSD`) transactions for accounting reasons in order to flatten the account balances of any credits or debits, these transactions should be ignored while computing reconciliation numbers on the partner's end.
 
 > 🇺🇸 Market/Bank holiday schedule
-> 
-> **Settlements are only processed when U.S. banks are open **
-> 
-> On market holidays and weekends, settlements are deferred to the next business day.  
+>
+> **Settlements are only processed when U.S. banks are open**
+>
+> On market holidays and weekends, settlements are deferred to the next business day.\
 > For example, if markets are closed for Memorial Day (the last Monday of May), all transactions from Thursday 8 PM ET through Monday 8 PM ET are combined. The reconciliation report is generated end-of-day Monday for settlement on Tuesday morning.
-> 
-> **Double settlement day** - When U.S. banks are closed but markets remain open, you'll receive daily reconciliation reports as usual, but the actual settlements are deferred.  
+>
+> **Double settlement day** - When U.S. banks are closed but markets remain open, you'll receive daily reconciliation reports as usual, but the actual settlements are deferred.\
 > For instance, if Veterans Day falls on a Tuesday, you'll get reports for both Monday and Tuesday. However, since Tuesday is a bank holiday, settlements for both days will occur on Wednesday.
 
 ***
@@ -365,11 +336,11 @@ The `reconciliationBreakdown` will provide ALL the underlying transactions(credi
 
 Settlement profiles allow organizations to segment different lines of business (LOBs) into separate settlement groups.
 
-**Default Profile:** If only one settlement preference exists, the default profile is used automatically.  
+**Default Profile:** If only one settlement preference exists, the default profile is used automatically.\
 **Custom Profiles:** Organizations operating in multiple regions or business units can request custom `settlementProfileID`s to manage settlements separately. Contact DriveWealth Support to set up custom settlement profiles as needed.
 
 > 🤔 Lines of business (LOBs)
-> 
+>
 > Spendify is a wallet/banking institution who has customers in several countries; United States, Canada, India and Mexico. Although Spendify is a single company these LOBs move money differently and would like to settle these LOBs separately to reduce confusion among their operational teams.
 
 ### Deposits

@@ -20,9 +20,9 @@ All requests are sent server-to-server. Your app or website should never be dire
 
 ## Protecting your API credentials
 
-- **Do not store API tokens inside your applications source control**: If you store API tokens in property or configuration files, keep these files outside your source control systems. This is especially important if you use a public source code management system such as GitHub. You may want to rely on environment variables or similar runtime injection techniques rather than keeping sensitive keys on disk.
-- **Do not embed API keys directly in code**: Instead of embedding API keys in your application's code, put them in environment variables or include files that are stored separately from the bulk of your code – outside the source repository of your application.
-- **Limit employee access to production API keys**: While keys to access our sandbox environment will likely be shared by many developers, access to production keys (when provided) should be limited to only necessary personnel.
+* **Do not store API tokens inside your applications source control**: If you store API tokens in property or configuration files, keep these files outside your source control systems. This is especially important if you use a public source code management system such as GitHub. You may want to rely on environment variables or similar runtime injection techniques rather than keeping sensitive keys on disk.
+* **Do not embed API keys directly in code**: Instead of embedding API keys in your application's code, put them in environment variables or include files that are stored separately from the bulk of your code – outside the source repository of your application.
+* **Limit employee access to production API keys**: While keys to access our sandbox environment will likely be shared by many developers, access to production keys (when provided) should be limited to only necessary personnel.
 
 <RecentAPIChanges />
 

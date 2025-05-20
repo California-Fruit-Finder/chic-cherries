@@ -2,3 +2,4 @@
 - get_accounts-accountid
 - patch_accounts-accountid
 - get_users-userid-accounts
+- get_accounts-accountid-summary-money

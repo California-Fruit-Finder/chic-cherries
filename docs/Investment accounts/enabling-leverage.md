@@ -46,13 +46,10 @@ A customer must have a minimum of $2,000 in total account equity (cash and secur
 When placing a trade for an Account with leverage, refer to [Retrieve money details by Account](ref:get_accounts-accountid-summary-money) to determine the amount the Account can purchase. For example, if $5,000 are deposited, a leveraged Account can generally purchase $10,000 of stock.
 
 To enable or modify leverage, utilize the “leverage” field, available on the [Create Account](ref:post_accounts) API. Leverage may be enabled at account creation, but will not be granted to the customer until the initial margin requirements are met. Leverage may also be enabled by patching the account.
-[block:code]
+
+```json
+PATCH /back-office/accounts/{accountID}
 {
-  "codes": [
-    {
-      "code": "PATCH /back-office/accounts/{accountID}\n{\n  \"leverage\": 0.5\n}",
-      "language": "json"
-    }
-  ]
+  "leverage": 0.5
 }
-[/block]
+```

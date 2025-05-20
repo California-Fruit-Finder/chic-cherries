@@ -21,35 +21,129 @@ In order to protect sandbox stability DriveWealth imposes a rate limit of **5 re
 *As of: January 1, 2022*
 
 DriveWealth imposes rate limits on specific endpoints that are high latency/low throughput, or those that otherwise don't make sense to be called numerous times per second. The below table defines these limits:
-[block:parameters]
-{
-  "data": {
-    "h-1": "Limit (requests per second)",
-    "h-0": "EndPoint",
-    "0-0": "**GET** `/auth`",
-    "0-1": "2",
-    "1-0": "**GET, PATCH** `/users/{userID}`",
-    "1-1": "100",
-    "2-0": "**GET** `/users/{userID}/kyc-status`",
-    "2-1": "10",
-    "3-0": "**GET** `/users/{userID}/accounts`",
-    "3-1": "5",
-    "4-0": "**GET** `/users/{userID}/documents`",
-    "4-1": "5",
-    "5-0": "**GET** `/documents/{documentID}/url`",
-    "5-1": "5",
-    "6-0": "**GET** `/accounts/search`",
-    "6-1": "5",
-    "7-0": "**GET** `/accounts/{accountID}/violations`",
-    "8-0": "**GET** `/accounts/transfer`",
-    "7-1": "5",
-    "8-1": "100",
-    "9-0": "**GET** `/countries`",
-    "9-1": "5",
-    "10-0": "**GET** `/instruments/{instrumentID}`",
-    "10-1": "15"
-  },
-  "cols": 2,
-  "rows": 11
-}
-[/block]
+
+<Table align={["left","left"]}>
+  <thead>
+    <tr>
+      <th>
+        EndPoint
+      </th>
+
+      <th>
+        Limit (requests per second)
+      </th>
+    </tr>
+  </thead>
+
+  <tbody>
+    <tr>
+      <td>
+        * \*GET\*\* `/auth`
+      </td>
+
+      <td>
+        2
+      </td>
+    </tr>
+
+    <tr>
+      <td>
+        * \*GET, PATCH\*\* `/users/{userID}`
+      </td>
+
+      <td>
+        100
+      </td>
+    </tr>
+
+    <tr>
+      <td>
+        * \*GET\*\* `/users/{userID}/kyc-status`
+      </td>
+
+      <td>
+        10
+      </td>
+    </tr>
+
+    <tr>
+      <td>
+        * \*GET\*\* `/users/{userID}/accounts`
+      </td>
+
+      <td>
+        5
+      </td>
+    </tr>
+
+    <tr>
+      <td>
+        * \*GET\*\* `/users/{userID}/documents`
+      </td>
+
+      <td>
+        5
+      </td>
+    </tr>
+
+    <tr>
+      <td>
+        * \*GET\*\* `/documents/{documentID}/url`
+      </td>
+
+      <td>
+        5
+      </td>
+    </tr>
+
+    <tr>
+      <td>
+        * \*GET\*\* `/accounts/search`
+      </td>
+
+      <td>
+        5
+      </td>
+    </tr>
+
+    <tr>
+      <td>
+        * \*GET\*\* `/accounts/{accountID}/violations`
+      </td>
+
+      <td>
+        5
+      </td>
+    </tr>
+
+    <tr>
+      <td>
+        * \*GET\*\* `/accounts/transfer`
+      </td>
+
+      <td>
+        100
+      </td>
+    </tr>
+
+    <tr>
+      <td>
+        * \*GET\*\* `/countries`
+      </td>
+
+      <td>
+        5
+      </td>
+    </tr>
+
+    <tr>
+      <td>
+        * \*GET\*\* `/instruments/{instrumentID}`
+      </td>
+
+      <td>
+        15
+      </td>
+    </tr>
+  </tbody>
+</Table>

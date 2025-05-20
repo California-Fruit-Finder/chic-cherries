@@ -12,8 +12,8 @@ next:
 ---
 When placing trades in a brokerage account, users may incur two types of violations depending on the account type:
 
-- Good Faith Violation (GFV): Applicable to **Cash** accounts
-- Pattern Day Trader (PDT): Applicable to **Margin** accounts
+* Good Faith Violation (GFV): Applicable to **Cash** accounts
+* Pattern Day Trader (PDT): Applicable to **Margin** accounts
 
 ## Pattern Day Trader
 
@@ -63,7 +63,7 @@ A day trade is defined as buying, then selling the same security within the same
 }
 ```
 
-To retrieve details about the underlying trades contributing to the current day trade count, use the [](<>)[Violations](https://developer.drivewealth.com/apis/reference/get_accounts-accountid-violations) endpoint.
+To retrieve details about the underlying trades contributing to the current day trade count, use the []()[Violations](https://developer.drivewealth.com/apis/reference/get_accounts-accountid-violations) endpoint.
 
 When an account is marked as a PDT or is restricted from day trading due to insufficient equity, an accounts event is triggered. A PDT-restricted account remains **open** and can still engage in non-day trading activities. 
 
@@ -125,7 +125,7 @@ For example, if the account already purchased ABC today, any new sell order of A
 Additionally, restricted accounts cannot have pending orders for the same symbol on opposite sides. For example, if an account has a pending sell limit order of ABC, any new buy order of ABC will be rejected, until the pending sell order has either been canceled or filled.
 
 > ❗️ Market risk in restricted accounts
-> 
+>
 > For accounts flagged as PDT with an equity balance below $25,000, same-day exits of newly established long positions are not permitted. To help users avoid unintended market exposure and potential losses, it is recommended to issue a prompt or warning before a new purchase, since that instrument will be prohibited from sales for the remainder of the day.
 
 ## Good Faith Violations

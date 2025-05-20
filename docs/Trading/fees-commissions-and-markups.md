@@ -33,9 +33,9 @@ This amount will be deducted from the Account once the Order is completed.
 
 Rather than supplying this field with every Order, a Commission Schedule can be created instead. These schedules are defined by DriveWealth based on a few properties you dictate:
 
-- A minimum amount to charge
-- An amount per share executed
-- An optional flat amount to charge instead for purchases of less than 1 share
+* A minimum amount to charge
+* An amount per share executed
+* An optional flat amount to charge instead for purchases of less than 1 share
 
 The Commission Schedules have a defined structure, and multiple can be configured for each partner:
 
@@ -85,42 +85,42 @@ Some transaction incur government-mandated regulatory fees when they are traded.
 
 To charge these fees to a customer, the `passThroughFees` value in an assigned Commission Schedule must be true.
 
-> 🚧 
-> 
+> 🚧
+>
 > If you override a Commission Schedule by passing a specific commission on an Order creation, DriveWealth will not pass through any additional regulatory fees to the customer. These will then be billed to you.
 
 ### SEC fee
 
 The SEC fee, sometimes referred to as the “Section 31” fee is applicable of the following products:
 
-- Sell-side executions of exchange-listed equities on national securities exchanges;
-- Sell-side listed options trades; and
-- Sales of security futures, where applicable.
+* Sell-side executions of exchange-listed equities on national securities exchanges;
+* Sell-side listed options trades; and
+* Sales of security futures, where applicable.
 
 Not subject to the SEC fee:
 
-- Buys (purchases), mutual fund trades (unless sold via an exchange), bonds (corporate, muni, treasury), private placements, and internal firm transfers or proprietary trades not cleared through an exchange.
-- The fee calculated as a percentage of the sale value.  The SEC fee is adjusted periodically. The amount of the current SEC fee can be found [here](legal.drivewealth.com/regulatory-fees).
+* Buys (purchases), mutual fund trades (unless sold via an exchange), bonds (corporate, muni, treasury), private placements, and internal firm transfers or proprietary trades not cleared through an exchange.
+* The fee calculated as a percentage of the sale value.  The SEC fee is adjusted periodically. The amount of the current SEC fee can be found [here](legal.drivewealth.com/regulatory-fees).
 
 ### TAF fee
 
 The Trading Activity Fee (TAF), lodged by FINRA, is applicable to all sale of the following products:
 
-- All exchange registered securities wherever executed (except debt securities that are not TRACE-Eligible Securities);
-- All other equity securities traded otherwise than on an exchange;
-- All security futures wherever executed;
-- All "TRACE-Eligible Securities" wherever executed, provided that the transaction also is a "Reportable TRACE Transaction," as these terms are defined in FINRA Rule 6710; and
-- All municipal securities subject to MSRB reporting requirements.  
+* All exchange registered securities wherever executed (except debt securities that are not TRACE-Eligible Securities);
+* All other equity securities traded otherwise than on an exchange;
+* All security futures wherever executed;
+* All "TRACE-Eligible Securities" wherever executed, provided that the transaction also is a "Reportable TRACE Transaction," as these terms are defined in FINRA Rule 6710; and
+* All municipal securities subject to MSRB reporting requirements.\
   According to FINRA Rule 0150(b) and FINRA Regulatory Notice 22-14, the following transactions are not subject to the Trading Activity Fee:
-- IPOs as they are not considered secondary market transactions
-- Proprietary Transactions by a Firm for its Own Account
-- Transactions in Securities Issued by Open-End Mutual Funds or UITs
-- Transactions by a Registered Options Market MakerTransactions Executed on a Foreign Exchange
-- Transactions in Municipal Securities
-- Private Placements
-- Transactions in Government Securities
-- Redemptions and Exercises
-- Certain Transfers and Reorganizations
+* IPOs as they are not considered secondary market transactions
+* Proprietary Transactions by a Firm for its Own Account
+* Transactions in Securities Issued by Open-End Mutual Funds or UITs
+* Transactions by a Registered Options Market MakerTransactions Executed on a Foreign Exchange
+* Transactions in Municipal Securities
+* Private Placements
+* Transactions in Government Securities
+* Redemptions and Exercises
+* Certain Transfers and Reorganizations
 
 The TAF is calculated as a per-share fee on covered securities, with a maximum charge per trade. The TAF is adjusted periodically. The amount of the current TAF can be found [here](legal.drivewealth.com/regulatory-fees).
 

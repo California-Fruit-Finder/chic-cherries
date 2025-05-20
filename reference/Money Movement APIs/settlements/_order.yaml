@@ -3,3 +3,4 @@
 - get_funding-reconciliations
 - get_funding-reconciliations-reconciliationid
 - patch_funding-reconciliations-reconciliationid
+- post_accounts-accountid-reports-daily-trade-summary

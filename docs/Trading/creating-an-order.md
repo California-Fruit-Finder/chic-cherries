@@ -65,9 +65,9 @@ This order has been completed, and the customer has purchased 10 shares at a pri
 
 There are 3 statuses that DriveWealth considers immutable:
 
-- `CANCELED`
-- `REJECTED`
-- `FILLED`
+* `CANCELED`
+* `REJECTED`
+* `FILLED`
 
 When an order is submitted it will be returned with a status of `NEW`. From here, the status can be updated to any of the following: `PARTIAL_FILL`, `CANCELLED`, `REJECTED`, `FILLED`.
 
@@ -77,8 +77,8 @@ On fractional orders that are \< 1 share you should not expect to receive a `PAR
 
 For partially filled orders that wind up being canceled, it's possible to determine the executed amount prior to the order cancellation using the `cumulativeQuantity` in the response. The cumulative quantity is the total amount that has been filled, where the `quantity` of an order is the amount that was requested.
 
-> 📘 
-> 
+> 📘
+>
 > Orders for Crypto and Mutual Funds will never be partially filled.
 
 In some cases, such as the [Retrieve all Orders by Account](ref:get_accounts-accountid-reports-order-history)  endpoint, you will receive a number for the orderStatus field. Refer to the table below for the number status pairs. 
@@ -161,18 +161,18 @@ Like limit orders, these Order types require both a quantity (or dollar amount) 
 
 Trigger prices should be set according to the following:
 
-- Buy stop: If lastTrade >= trigger price
-- Buy market-if-touched: If ask >= trigger price
-- Sell stop: If lastTrade \<= trigger price
-- Sell market-if-touched: If bid \<= trigger price
+* Buy stop: If lastTrade >= trigger price
+* Buy market-if-touched: If ask >= trigger price
+* Sell stop: If lastTrade \<= trigger price
+* Sell market-if-touched: If bid \<= trigger price
 
 Market-if-touched orders share the same side of the current price as limit orders. Because of this, they may be considered an alternative to limit orders when fractional orders are desired (keeping in mind the lack of guaranteed price).
 
 To provide a simplified approach to choosing an appropriate order type, consider a workflow that guides the customer similar to the below:
 
-- Buy now — (market order)
-- Buy if price goes up — (stop order)
-- Buy if price goes down — (market-if-touched order)
+* Buy now — (market order)
+* Buy if price goes up — (stop order)
+* Buy if price goes down — (market-if-touched order)
 
 ## Queuing orders for later
 
@@ -186,12 +186,12 @@ To help determine whether an order will be executed immediately or queued for th
 
 Market orders for equities that are submitted overnight are sent to DriveWealth's executing brokers at 9:05am ET and will generally be part of the opening auction. Orders cannot be canceled after these times for the following exchanges:
 
-- NASDAQ-listed equities — 9:28am ET
-- NYSE ARCA-listed equities — 9:29am ET
-- NYSE American-listed equities — 9:29am ET
-- BATS Names-listed equities — 9:28am ET
-- IEX Names-listed equities — 9:28am ET
-- NYSE Names-listed equities — Open Time
+* NASDAQ-listed equities — 9:28am ET
+* NYSE ARCA-listed equities — 9:29am ET
+* NYSE American-listed equities — 9:29am ET
+* BATS Names-listed equities — 9:28am ET
+* IEX Names-listed equities — 9:28am ET
+* NYSE Names-listed equities — Open Time
 
 Orders that are submitted after 9:28am ET will not be part of the opening auction.
 
@@ -199,8 +199,8 @@ Orders that are submitted after 9:28am ET will not be part of the opening auctio
 
 Although equities trade primarily between 9:30 and 4:00pm ET, DriveWealth supports trading these assets in the extended sessions as well: the **Pre-Market Session** (4:00am ET to 9:30am ET) and the **Post-Market Session** (4:00pm ET to 8:00pm ET).
 
-> 🚧 
-> 
+> 🚧
+>
 > Extended hours trading carries a unique risk profile due to differences in liquidity and pricing. Consider these risks before enabling access to this feature.
 
 You must designate a trade to be eligible for these sessions, but do not need to pick which one:
@@ -224,8 +224,8 @@ The `timeInForce` attribute above enables the Order for extended session executi
 
 Sometimes, specific securities are halted from trading by an exchange or by regulators. DriveWealth processes security halts differently for fractional and whole share orders.
 
-- **Whole Share** orders that are submitted during a security halt are left in a `PENDING` state, and will be processed once the halt has been lifted. 
-- **Fractional Share** orders, e.g. 0.555555 shares, that are submitted during a security halt are immediately `REJECTED`.
+* **Whole Share** orders that are submitted during a security halt are left in a `PENDING` state, and will be processed once the halt has been lifted. 
+* **Fractional Share** orders, e.g. 0.555555 shares, that are submitted during a security halt are immediately `REJECTED`.
 
 When a security halt does occur, partners are provided an [instrument updated](ref:instrument-updated) event that would be structured as the following:
 

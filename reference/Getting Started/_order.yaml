@@ -2,3 +2,4 @@
 - idempotent-requests
 - rate-limits
 - sqs-events
+- errors

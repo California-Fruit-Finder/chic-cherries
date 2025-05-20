@@ -4,3 +4,4 @@
 - post_funding-deposits
 - get_funding-deposits-depositid
 - get_funding-recurring-deposits-recurringid
+- patch_funding-recurring-deposits-recurringid

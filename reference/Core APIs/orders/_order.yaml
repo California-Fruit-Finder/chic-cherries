@@ -2,3 +2,4 @@
 - get_accounts-accountid-reports-order-history
 - post_orders
 - get_orders-orderid
+- patch_orders-orderid

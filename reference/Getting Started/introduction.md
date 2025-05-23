@@ -26,4 +26,4 @@ All requests are sent server-to-server. Your app or website should never be dire
 
 <RecentAPIChanges />
 
-<br>
+<br/>

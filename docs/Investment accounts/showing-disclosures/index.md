@@ -10,7 +10,7 @@ metadata:
 next:
   description: ''
 ---
-<span style={{ color: "red" }}>**Effective January 6, 2025, DriveWealth sunset the Limited Purpose Margin Account (LPMA) type. Accounts formerly known as being LPMA are Margin Accounts with 1:1 leverage, and the provisions within the LPMA Agreement have been repositioned into the Customer Account Agreement and Margin Risk Disclosures available at legal.drivewealth.com. Please contact your DriveWealth Relationship Manager with any questions.**
+<span style={{ color: "red" }}>**Effective January 6, 2025, DriveWealth sunset the Limited Purpose Margin Account (LPMA) type. Accounts formerly known as being LPMA are Margin Accounts with 1:1 leverage, and the provisions within the LPMA Agreement have been repositioned into the Customer Account Agreement and Margin Risk Disclosures available at legal.drivewealth.com. Please contact your DriveWealth Relationship Manager with any questions.**</span>
 
 To open a brokerage account with DriveWealth, customers are required to review and consent to a set of predefined disclaimers and disclosures. The specific documents presented vary based on factors such as the account type, the customer’s geographic location, and other criteria outlined below.
 
@@ -252,7 +252,7 @@ The API request additionally requires a digital signature be passed in. Simply p
     "privacyPolicy": true,
     "dataSharing": true,
     "extendedHoursAgreement": true,    //optional
-    "iraAgreement": true,              //optional 
+    "iraAgreement": true,              //optional
     "optionsAgreement": true,           //optional
     "signedBy": "Calvin Broadus Jr."
   }

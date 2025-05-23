@@ -118,21 +118,12 @@ With these setups, once you create a User, you’re done! The User status will c
 
 The [Retrieve KYC status by User](ref:get_users-userid-kyc-status) API will return different values based on the current KYC state of the customer. The workflow of statuses looks like this:
 
-[block:image]
-{
-  "images": [
-    {
-      "image": [
-        "https://files.readme.io/feed41f-6a18b92-KYC_Status.png",
-        "6a18b92-KYC_Status.png",
-        1187
-      ],
-      "align": "center",
-      "caption": "At any point beyond `KYC_PROCESSING`, the User's KYC can be approved or denied."
-    }
-  ]
-}
-[/block]
+<Image
+  src="https://files.readme.io/feed41f-6a18b92-KYC_Status.png"
+  alt="6a18b92-KYC_Status.png"
+  align="center"
+  caption="At any point beyond `KYC_PROCESSING`, the User's KYC can be approved or denied."
+/>
 
 
 | KYC status          | Description                                                                                                                                                                                                     |                                  |

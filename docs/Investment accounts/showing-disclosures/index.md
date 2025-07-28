@@ -16,6 +16,8 @@ next:
 
 To open a brokerage account with DriveWealth, customers are required to review and consent to a set of predefined disclaimers and disclosures. The specific documents presented vary based on factors such as the account type, the customer’s geographic location, and other criteria outlined below.
 
+> 📘 This is a new callout in a new branch
+
 Partners have the option to either embed the applicable disclosure URLs directly within their user interface or host them on their own web pages, depending on their preferred integration approach.
 
 ## Standard language presented

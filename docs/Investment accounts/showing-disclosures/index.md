@@ -14,6 +14,8 @@ next:
 
 To open a brokerage account with DriveWealth, customers are required to review and consent to a set of predefined disclaimers and disclosures. The specific documents presented vary based on factors such as the account type, the customer’s geographic location, and other criteria outlined below.
 
+> 📘 This is a new callout in a new branch
+
 Partners have the option to either embed the applicable disclosure URLs directly within their user interface or host them on their own web pages, depending on their preferred integration approach.
 
 ## Standard language presented
@@ -103,8 +105,8 @@ This disclosure outlines the tax reporting responsibilities and certification re
 | ✅    | ✅           | ✅      | ✅         | ✅          |
 
 **Display Requirement(s):**\
-**URL**:\
-For US Customers: [W-9 Agreement](https://legal.drivewealth.com/tax-disclosure-us-citizens)\
+**URL**:
+For US Customers: [W-9 Agreement](https://legal.drivewealth.com/tax-disclosure-us-citizens)
 For Non-US Customers: [W-8BEN Agreement](https://legal.drivewealth.com/tax-disclosure-non-us-citizens)
 
 ## List of Add-on Disclosures (as applicable)
@@ -153,9 +155,9 @@ Automatically invests or sweeps free credit balances in your DriveWealth brokera
 | ❗    | ❗           | ❗      | ❗         | ❗          |
 
 **Display Requirement(s):**\
-**Verbiage**: “I acknowledge that I have read the market data agreements below from the represented exchanges. I hereby certify that I qualify as a non-professional pursuant to the definitions described herein.”\
-**URL**: [NASDAQ Subscriber Agreement ](https://legal.drivewealth.com/nasdaq-subscriber-agreement?lang=en_US)\
-                [NYSE/AMEX Subscriber Agreement](https://legal.drivewealth.com/nyse-amex-subscriber-agreement?lang=en_US)
+**Verbiage**: “I acknowledge that I have read the market data agreements below from the represented exchanges. I hereby certify that I qualify as a non-professional pursuant to the definitions described herein.”
+**URL**: [NASDAQ Subscriber Agreement ](https://legal.drivewealth.com/nasdaq-subscriber-agreement?lang=en_US)
+[NYSE/AMEX Subscriber Agreement](https://legal.drivewealth.com/nyse-amex-subscriber-agreement?lang=en_US)
 
 ### IRA Account Agreement
 
@@ -192,8 +194,8 @@ These documents outline the terms and conditions of DriveWealth’s Fully Paid S
 | ❗    | ❗           | ❗      | ❗         | ❗          |
 
 **Display Requirement(s):**\
-**URLs**: [FPSL - Master Securities Lending Agreement](https://legal.drivewealth.com/fpsl-master-securities-lending-agreement)\
-                  [Fully Paid Securities Lending (FPSL) Disclosures](https://legal.drivewealth.com/fpsl-disclosure)
+**URLs**: [FPSL - Master Securities Lending Agreement](https://legal.drivewealth.com/fpsl-master-securities-lending-agreement)
+[Fully Paid Securities Lending (FPSL) Disclosures](https://legal.drivewealth.com/fpsl-disclosure)
 
 ### Extended Hours Agreement
 
